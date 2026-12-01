@@ -1,0 +1,255 @@
+/* academy charter (inspired by OpenClassrooms) for the reveal.js deck */
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #271a38;
+  --violet: #7451eb;
+  --yellow: #f2e93f;
+  --grey: #605b68;
+  --border: #dad9dc;
+  --bg-alt: #f6f4fd;
+}
+
+.reveal {
+  font-family: "Inter", Arial, sans-serif;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 30px;
+}
+
+.reveal .slides section {
+  box-sizing: border-box;
+  text-align: left;
+  padding: 48px 72px;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--violet);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+}
+
+.reveal h1 { font-size: 64px; }
+.reveal h2 { font-size: 44px; margin: 0 0 28px 0; }
+.reveal h3 { font-size: 28px; }
+
+.reveal p,
+.reveal li {
+  color: var(--ink);
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.reveal .muted { color: var(--grey); font-size: 22px; }
+.reveal .small { font-size: 20px; }
+
+/* wordmark + footer */
+.reveal .wordmark {
+  position: fixed;
+  bottom: 24px;
+  left: 72px;
+  z-index: 30;
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--violet);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+.reveal .slide-number {
+  position: fixed;
+  bottom: 24px;
+  right: 72px;
+  font-size: 18px;
+  color: var(--grey);
+  font-weight: 500;
+}
+
+/* title slide (fond lavande posé via data-background-color, natif reveal.js) */
+.reveal .slides section.title-slide h1 { color: var(--ink); max-width: 16em; }
+
+/* yellow highlight chip */
+.reveal .chip {
+  display: inline-block;
+  background: var(--yellow);
+  color: var(--ink);
+  font-weight: 700;
+  border-radius: 10px;
+  padding: 6px 16px;
+}
+
+/* big country names on the hook slide */
+.reveal .country-list {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.reveal .country-list li::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--yellow);
+  margin-right: 18px;
+  vertical-align: middle;
+}
+
+/* two-column layout for text + chart */
+.reveal .cols {
+  display: flex;
+  gap: 48px;
+  align-items: center;
+}
+.reveal .cols .col-text { flex: 1 1 42%; }
+.reveal .cols .col-chart { flex: 1 1 58%; }
+.reveal .cols .col-chart img { width: 100%; height: auto; }
+
+/* horizontal row of the 4 cleaning filters */
+.reveal .filters-row {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+.reveal .filters-row .filter {
+  flex: 1;
+  background: var(--bg-alt);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.reveal .filters-row .filter strong { color: var(--violet); white-space: nowrap; }
+
+.reveal img.chart-low { max-height: 400px; }
+
+/* indicator table */
+.reveal table.indicators {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 21px;
+}
+.reveal table.indicators th {
+  text-align: left;
+  color: var(--violet);
+  font-weight: 700;
+  border-bottom: 3px solid var(--violet);
+  padding: 8px 14px 8px 0;
+}
+.reveal table.indicators td {
+  border-bottom: 1px solid var(--border);
+  padding: 7px 14px 7px 0;
+  vertical-align: top;
+}
+.reveal table.indicators td.code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 17px;
+  color: var(--grey);
+  white-space: nowrap;
+}
+.reveal table.indicators td.plus { color: var(--violet); font-weight: 700; white-space: nowrap; }
+
+/* three families */
+.reveal .families {
+  display: flex;
+  gap: 24px;
+  margin: 8px 0 20px 0;
+}
+.reveal .families .family {
+  flex: 1;
+  background: var(--bg-alt);
+  border-radius: 14px;
+  padding: 16px 20px;
+  font-size: 21px;
+}
+.reveal .families .family strong { color: var(--violet); display: block; font-size: 24px; margin-bottom: 6px; }
+.reveal .families .family .weight { color: var(--grey); font-size: 18px; }
+
+/* three blocks on the last slide */
+.reveal .blocks {
+  display: flex;
+  gap: 24px;
+  margin-top: 10px;
+}
+.reveal .blocks .block {
+  flex: 1;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  font-size: 21px;
+}
+.reveal .blocks .block h3 { margin: 0 0 8px 0; font-size: 24px; }
+.reveal .blocks .block.reco { border-color: var(--violet); background: var(--bg-alt); }
+
+.reveal img.chart {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 460px;
+  width: auto;
+  height: auto;
+}
+
+/* before/after chips for the indicator reduction slide */
+.reveal .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  max-width: 20em;
+}
+.reveal .chips .chip-code {
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 17px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: var(--violet);
+  color: #fff;
+}
+.reveal .chips .chip-code.dropped {
+  background: #fff;
+  color: var(--grey);
+  border: 2px solid var(--border);
+  text-decoration: line-through;
+}
+.reveal .chips-legend { font-size: 19px; color: var(--grey); }
+.reveal .chips-legend .swatch {
+  display: inline-block; width: 14px; height: 14px; border-radius: 4px;
+  vertical-align: -1px; margin: 0 6px 0 14px;
+}
+.reveal .chips-legend .swatch.kept { background: var(--violet); }
+.reveal .chips-legend .swatch.dropped { background: #fff; border: 2px solid var(--border); }
+
+/* no animations, ever */
+.reveal .slides section {
+  transition: none !important;
+}

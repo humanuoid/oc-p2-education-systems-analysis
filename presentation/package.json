@@ -1,0 +1,20 @@
+{
+  "name": "academy-edstats-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deck reveal.js « Quels pays pour academy ? » - analyse EdStats",
+  "scripts": {
+    "postinstall": "node scripts/sync-vendor.mjs",
+    "vendor": "node scripts/sync-vendor.mjs",
+    "prestart": "node scripts/sync-vendor.mjs",
+    "prebuild": "node scripts/sync-vendor.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "charts": "uv run python make_charts.py"
+  },
+  "dependencies": {
+    "@expo-google-fonts/inter": "0.4.2",
+    "@fontsource/inter": "5.3.0",
+    "reveal.js": "5.2.1"
+  }
+}

@@ -1,0 +1,10 @@
+# Dépendances npm : installées par `npm install`, jamais versionnées.
+node_modules/
+
+# Copies générées depuis node_modules par scripts/sync-vendor.mjs
+# (postinstall, et pre-hooks de start/build) : régénérées par `npm install`.
+assets/vendor/
+assets/fonts/
+
+# Build généré par `npm run build`
+dist/
