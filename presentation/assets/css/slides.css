@@ -1,0 +1,116 @@
+/* Per-slide specifics for the reveal.js deck. General charter and reusable
+   components live in custom.css (linked before this file).
+   Background images are set with data-background-* attributes in index.html
+   and are never edited at the source. */
+
+/* ------------------------------------------------------------------ */
+/* slide 1 (title)                                                     */
+/* ------------------------------------------------------------------ */
+
+/* title slide only: pure white on the sky band at the top of the photo,
+   56px, 2 lines fit above the drawing */
+.reveal .slides section.title-slide h1 {
+  color: #fff;
+  font-size: 56px;
+}
+
+/* title slide layout: the title block sits at the very top of the slide, over the
+   sky band of the photo; 85% of the page width, left-aligned.
+   The background image is 105% wide (height auto) with the window anchored
+   left / 35%, so the image is slightly cropped on its right and bottom edges
+   but not on the character, the sky fills the top and the character lands
+   whole, bottom-right (the zero point stays bottom-right).
+   height: 100% is required: reveal (center: true) vertically centers each section
+   according to its own height, and with the text absolutely positioned the section
+   would collapse to height 0 and land in the middle of the slide */
+.reveal .slides section.title-slide {
+  position: relative;
+  padding: 0;
+  height: 100%;
+}
+.reveal .slides section.title-slide .title-text {
+  position: absolute;
+  left: 72px;
+  top: 4px;
+  width: 85%;
+  text-align: left;
+}
+
+/* ------------------------------------------------------------------ */
+/* slide 2 (situation: drowned in 3 665 unreadable indicators)          */
+/* ------------------------------------------------------------------ */
+
+/* slide 2 layout: rule of thirds, hero block top-left like the title slide
+   (height: 100% is required: with the content absolutely positioned the section
+   would collapse to height 0 and land in the middle of the slide) */
+.reveal .slides section.situation-slide {
+  position: relative;
+  padding: 0;
+  height: 100%;
+}
+
+/* gradient scrim: darkens top-left where the text sits, leaves the hand visible */
+.reveal .slides section.situation-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0, 0, 0, 0.62) 0%,
+    rgba(0, 0, 0, 0.30) 42%,
+    transparent 70%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.reveal .slides section.situation-slide .hero {
+  position: absolute;
+  left: 72px;
+  top: calc(100% / 6);
+  transform: translateY(-50%);
+  width: 55%;
+  text-align: left;
+  z-index: 1;
+}
+
+/* hero number in yellow */
+.reveal .slides section.situation-slide .big-number {
+  font-weight: 700;
+  font-size: 170px;
+  line-height: 1;
+  color: var(--yellow);
+  margin: 0;
+}
+
+/* "indicateurs" in Inter, anchors the number */
+.reveal .slides section.situation-slide .big-number-label {
+  font-family: "Inter", Arial, sans-serif;
+  font-weight: 500;
+  font-size: 32px;
+  color: rgba(255, 255, 255, 0.70);
+  margin: 4px 0 0 4px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* subtitle: visually drowned, low opacity — it mimics what it says */
+.reveal .slides section.situation-slide h2 {
+  color: rgba(255, 255, 255, 0.40);
+  margin: 28px 0 0 0;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+/* noise codes: EdStats keys scattered across the slide, z-index 0 (under scrim in left zone) */
+.reveal .slides section.situation-slide .noise-code {
+  position: absolute;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 15px;
+  font-weight: 400;
+  color: #ffffff;
+  white-space: nowrap;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+}

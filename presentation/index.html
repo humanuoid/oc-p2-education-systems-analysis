@@ -6,159 +6,43 @@
   <title>Quels pays pour l'expansion internationale d'academy ?</title>
   <link rel="stylesheet" href="assets/vendor/reveal/reveal.css">
   <link rel="stylesheet" href="assets/css/custom.css">
+  <link rel="stylesheet" href="assets/css/slides.css">
 </head>
 <body>
   <div class="reveal">
     <div class="slides">
 
-      <!-- 1 · titre -->
-      <section class="title-slide" data-background-color="#F6F4FD">
-        <h1>Quels pays pour l'expansion internationale d'academy&nbsp;?</h1>
-        <p class="muted">Résultats de l'analyse exploratoire des données EdStats (Banque mondiale)</p>
-        <aside class="notes">
-          Accroche : Mark nous a demandé quels pays cibler pour ouvrir academy à l'international,
-          et si les données EdStats peuvent guider ce choix. On répond oui, et on annonce la réponse.
-        </aside>
-      </section>
-
-      <!-- 2 · accroche : la fin d'abord -->
-      <section>
-        <h2>Cinq pays ressortent de l'analyse</h2>
-        <ul class="country-list">
-          <li>États-Unis</li>
-          <li>Royaume-Uni</li>
-          <li>France</li>
-          <li>Corée du Sud</li>
-          <li>Japon</li>
-        </ul>
-        <p class="small muted">5 fichiers EdStats · 886 930 mesures · 242 pays × 3 665 indicateurs · 1970-2100</p>
-        <aside class="notes">
-          On commence par la fin : cinq pays sortent du classement. Le reste du deck montre
-          comment on y est arrivé, pour que la recommandation soit crédible.
-        </aside>
-      </section>
-
-      <!-- 3 · situation + perturbation + assainissement -->
-      <section>
-        <h2>Du brut bruyant au jeu fiable</h2>
-        <img class="chart chart-low" src="assets/charts/completeness_by_year.svg" alt="Part de mesures renseignées par année dans EdStatsData">
-        <div class="filters-row">
-          <div class="filter"><strong>241 → 214</strong> pays (code ISO officiel)</div>
-          <div class="filter"><strong>37 → 13</strong> thèmes d'indicateurs</div>
-          <div class="filter"><strong>2000-2015</strong> années gardées</div>
-          <div class="filter"><strong>22,5 %</strong> de complétude → 14 indicateurs</div>
+      <!-- 1 · titre sur photo (assets/img/slide-1.png, nommage par slide) : image légèrement
+           dépassée (bonne définition) et fenêtre ancrée à gauche / 55 % en CSS uniquement
+           (jamais modifiée) -> l'image est croppée sur ses bords droit et bas, PAS le
+           personnage : le ciel remplit le haut de la slide, le perso reste entier en
+           bas à droite -->
+      <section class="title-slide"
+               data-background-image="assets/img/slide-1.png"
+               data-background-size="105% auto"
+               data-background-position="left 35%">
+        <div class="title-text">
+          <h1>Quels pays pour l'expansion<br>internationale d'academy&nbsp;?</h1>
         </div>
         <aside class="notes">
-          Le jeu brut est massif et troué : 2017 est quasiment vide. Quatre filtres simples
-          le rendent exploitable : vrais pays uniquement, thèmes pertinents pour un marché
-          de la formation, années réellement renseignées, indicateurs assez complets.
-        </aside>
-      </section>
-
-      <!-- 4 · péripétie : réduction par corrélation -->
-      <section>
-        <h2>De 14 à 9 indicateurs indépendants</h2>
-        <p>Règle&nbsp;: au-delà de 0,70 de corrélation, un seul indicateur est gardé, au nom de la pertinence métier.</p>
-        <div class="chips">
-          <span class="chip-code">IT.NET.USER.P2</span>
-          <span class="chip-code">SP.SEC.UTOT.IN</span>
-          <span class="chip-code">SP.TER.TOTL.IN</span>
-          <span class="chip-code">SE.SEC.ENRR.UP</span>
-          <span class="chip-code">SE.TER.ENRR</span>
-          <span class="chip-code">PRJ.MYS.1519.MF</span>
-          <span class="chip-code">NY.GDP.PCAP.CD</span>
-          <span class="chip-code">SE.SEC.ENRL.TC.ZS</span>
-          <span class="chip-code">SE.XPD.TOTL.GD.ZS</span>
-          <span class="chip-code dropped">SE.SEC.ENRL.GC</span>
-          <span class="chip-code dropped">SE.TER.ENRL</span>
-          <span class="chip-code dropped">SE.TOT.ENRR</span>
-          <span class="chip-code dropped">PRJ.MYS.0T19.MF</span>
-          <span class="chip-code dropped">PRJ.MYS.15UP.MF</span>
-        </div>
-        <p class="chips-legend"><span class="swatch kept"></span>gardé<span class="swatch dropped"></span>écarté (redondant, corrélation &gt; 0,70)</p>
-        <p class="small muted">Ex. : on garde la population d'âge du lycée, pas les effectifs déjà scolarisés, car c'est la même information comptée deux fois.</p>
-        <aside class="notes">
-          Deux indicateurs corrélés à plus de 0,70 racontent la même chose : en garder deux,
-          c'est compter deux fois la même information. Cinq sont écartés, chacun justifié
-          dans l'analyse (ex. les effectifs scolarisés vs la population d'âge).
-        </aside>
-      </section>
-
-      <!-- 5 · sens métier des indicateurs -->
-      <section>
-        <h2>Neuf indicateurs, un sens chacun</h2>
-        <table class="indicators">
-          <thead>
-            <tr><th>Indicateur</th><th>Ce qu'il mesure</th><th>Lecture</th></tr>
-          </thead>
-          <tbody>
-            <tr><td class="code">IT.NET.USER.P2</td><td>Internautes pour 100 habitants</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SP.SEC.UTOT.IN</td><td>Population d'âge du lycée</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SP.TER.TOTL.IN</td><td>Population d'âge de l'université</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SE.SEC.ENRR.UP</td><td>Taux de scolarisation au lycée</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SE.TER.ENRR</td><td>Taux de scolarisation à l'université</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">PRJ.MYS.1519.MF</td><td>Années d'études projetées des 15-19 ans</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">NY.GDP.PCAP.CD</td><td>PIB par habitant</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SE.SEC.ENRL.TC.ZS</td><td>Élèves par enseignant au secondaire</td><td class="plus">plus = mieux</td></tr>
-            <tr><td class="code">SE.XPD.TOTL.GD.ZS</td><td>Dépenses publiques d'éducation (% du PIB)</td><td class="plus">plus = mieux</td></tr>
-          </tbody>
-        </table>
-        <p class="small muted">Lecture retenue : « maturité », car academy complète le système existant, elle ne le remplace pas.</p>
-        <aside class="notes">
-          Chaque indicateur a un sens métier clair, et tous vont dans le même sens : un pays
-          mature (connecté, riche, qui scolarise et investit) est un bon candidat.
-        </aside>
-      </section>
-
-      <!-- 6 · dénouement : le score et le classement -->
-      <section>
-        <h2>Le classement des 134 pays complets</h2>
-        <p class="small">Score = moyenne de rangs sur 3 familles à égalité (1/3 chacune) : capacité client · taille du marché · culture éducative</p>
-        <img class="chart" src="assets/charts/score_top10.svg" alt="Top 10 du score des pays, les 5 premiers en jaune">
-        <aside class="notes">
-          Les 9 indicateurs n'ont pas la même unité : on les met sur la même échelle par le
-          rang. Trois familles pèsent chacune un tiers, la note est la moyenne des trois.
-          Seuls les 134 pays renseignés sur les 9 indicateurs sont classés.
-        </aside>
-      </section>
-
-      <!-- 7 · résolution : le top 5 -->
-      <section>
-        <h2>Le top 5 proposé</h2>
-        <img class="chart" src="assets/charts/score_top5.svg" alt="Top 5 des pays : États-Unis, Royaume-Uni, France, Corée du Sud, Japon">
-        <aside class="notes">
-          La liste proposée : États-Unis, Royaume-Uni, France, Corée du Sud, Japon.
-          Croisement : les États-Unis apparaissent dans 3 top 5 individuels, la Corée du Sud
-          dans 1, donc la proposition est solide. C'est une proposition soumise à validation.
-        </aside>
-      </section>
-
-      <!-- 8 · pistes concrètes + limites -->
-      <section>
-        <h2>Pistes concrètes pour l'expansion</h2>
-        <div class="blocks">
-          <div class="block reco">
-            <h3>1 · Valider les 5 pays</h3>
-            <p>Décision métier à prendre avec Mark, à partir de cette liste.</p>
-          </div>
-          <div class="block">
-            <h3>2 · Surveiller 2 indicateurs</h3>
-            <p>Internautes / 100 hab. et PIB / habitant : la capacité client de chaque pays.</p>
-          </div>
-          <div class="block">
-            <h3>3 · Limites à garder en tête</h3>
-            <p>23,7 % des couples pays × indicateur reposent sur 1-2 ans · projections 2020-2100 · 80 pays non notés.</p>
-          </div>
-        </div>
-        <p style="margin-top: 28px; font-size: 34px; font-weight: 700; color: var(--violet);">Questions&nbsp;?</p>
-        <aside class="notes">
-          On conclut : oui, EdStats répond à la question de Mark. On propose de valider les
-          5 pays, de suivre la capacité client, et on reste honnête sur les limites.
+          Accroche : Mark nous a demandé quels pays cibler pour ouvrir academy à l'international.
+          Le poteau, c'est le choix devant nous : beaucoup de directions possibles. Les données
+          EdStats de la Banque mondiale vont nous aider à repérer la bonne.
         </aside>
       </section>
 
     </div>
-    <div class="wordmark">academy</div>
+    <div class="bottom-bar">
+      <span class="wordmark">academy</span>
+      <div class="nav-arrows">
+        <button class="nav-arrow" id="nav-prev" aria-label="Slide précédente">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="14 6 8 12 14 18"/></svg>
+        </button>
+        <button class="nav-arrow" id="nav-next" aria-label="Slide suivante">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="10 6 16 12 10 18"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
 
   <script src="assets/vendor/reveal/reveal.js"></script>

@@ -1,4 +1,7 @@
-/* academy charter (inspired by OpenClassrooms) for the reveal.js deck */
+/* academy charter (inspired by OpenClassrooms) for the reveal.js deck.
+   General structure only: fonts, tokens, base reveal styles, bottom bar, reusable
+   components (chip, cols, filters, table, families, blocks, chips, charts).
+   Per-slide specifics live in slides.css, linked after this file. */
 
 @font-face {
   font-family: "Inter";
@@ -21,10 +24,10 @@
   font-style: normal;
   font-display: swap;
 }
-
 :root {
   --ink: #271a38;
   --violet: #7451eb;
+  --violet-dark: color-mix(in srgb, var(--violet) 85%, #000);
   --yellow: #f2e93f;
   --grey: #605b68;
   --border: #dad9dc;
@@ -55,7 +58,7 @@
   line-height: 1.12;
 }
 
-.reveal h1 { font-size: 64px; }
+.reveal h1 { font-size: 72px; }
 .reveal h2 { font-size: 44px; margin: 0 0 28px 0; }
 .reveal h3 { font-size: 28px; }
 
@@ -69,29 +72,45 @@
 .reveal .muted { color: var(--grey); font-size: 22px; }
 .reveal .small { font-size: 20px; }
 
-/* wordmark + footer */
-.reveal .wordmark {
-  position: fixed;
-  bottom: 24px;
-  left: 72px;
+/* bottom bar: wordmark + discreet navigation arrows, translucent white */
+.reveal .bottom-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 30;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.reveal .bottom-bar .wordmark {
   font-weight: 700;
   font-size: 24px;
   color: var(--violet);
   letter-spacing: -0.02em;
-  pointer-events: none;
 }
-.reveal .slide-number {
-  position: fixed;
-  bottom: 24px;
-  right: 72px;
-  font-size: 18px;
+.reveal .bottom-bar .nav-arrows { display: flex; gap: 10px; }
+.reveal .bottom-bar .nav-arrow {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: transparent;
   color: var(--grey);
-  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
 }
-
-/* title slide (fond lavande posé via data-background-color, natif reveal.js) */
-.reveal .slides section.title-slide h1 { color: var(--ink); max-width: 16em; }
+.reveal .bottom-bar .nav-arrow:hover { color: var(--violet); border-color: var(--violet); }
+.reveal .bottom-bar .nav-arrow.disabled { opacity: 0.3; cursor: default; }
+.reveal .bottom-bar .nav-arrow.disabled:hover { color: var(--grey); border-color: var(--border); }
 
 /* yellow highlight chip */
 .reveal .chip {
@@ -249,7 +268,58 @@
 .reveal .chips-legend .swatch.kept { background: var(--violet); }
 .reveal .chips-legend .swatch.dropped { background: #fff; border: 2px solid var(--border); }
 
-/* no animations, ever */
-.reveal .slides section {
-  transition: none !important;
+/* slide 3: grid of the 14 selected indicators, in plain French */
+.reveal .cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 8px;
+}
+.reveal .card-ind {
+  background: var(--bg-alt);
+  border-left: 5px solid var(--violet);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 18px;
+  line-height: 1.25;
+}
+.reveal .card-ind strong { display: block; color: var(--ink); }
+.reveal .card-ind .code {
+  display: block;
+  margin-top: 4px;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12px;
+  color: var(--grey);
+}
+
+/* slide 4: family boxes with plain-language items */
+.reveal .families .family ul.fam-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 8px 0;
+}
+.reveal .families .family ul.fam-list li {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 6px 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.reveal .families .family .count {
+  display: inline-block;
+  margin-top: 6px;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border-radius: 999px;
+  padding: 3px 12px;
+}
+
+/* slide change: light fade (configured in main.js), 150 ms, nothing else moves */
+.reveal .slides section,
+.reveal .backgrounds .slide-background {
+  transition-duration: 150ms !important;
 }

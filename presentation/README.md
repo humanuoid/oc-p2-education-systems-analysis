@@ -15,12 +15,14 @@ presentation/
     serve.mjs           serveur statique zero-dep avec live reload (SSE)
     build.mjs           compile le livrable final : dist/index.html autonome
   assets/               racine statique servie au navigateur
-    css/custom.css      charte academy
+    css/custom.css      structure générale : charte academy, composants réutilisables
+    css/slides.css      spécificités de toutes les slides (une section par slide)
     js/main.js          initialisation reveal.js
     js/livereload.js    client live reload (injecté par serve.mjs uniquement)
     fonts/              100 % généré depuis npm : woff2 (@fontsource/inter, deck) + ttf (@expo-google-fonts/inter, matplotlib)
     vendor/reveal/      reveal.css, reveal.js, notes.js copiés depuis npm
     charts/             SVG générés par make_charts.py (commitées : les CSV data/ ne le sont pas)
+    img/                visuels dessinés à la main (ex. signpost.svg, libre de droit)
   make_charts.py        régénère assets/charts/ depuis data/output/
   dist/                 build généré (ignoré par git)
 ```
