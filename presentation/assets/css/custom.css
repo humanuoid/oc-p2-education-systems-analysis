@@ -24,6 +24,28 @@
   font-style: normal;
   font-display: swap;
 }
+/* mono pairing for Inter (numbers, codes), added 01/12/2026 */
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("../fonts/ibm-plex-mono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --ink: #271a38;
   --violet: #7451eb;
@@ -32,6 +54,7 @@
   --grey: #605b68;
   --border: #dad9dc;
   --bg-alt: #f6f4fd;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 .reveal {
@@ -84,7 +107,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 40px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.35);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -99,18 +122,28 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid var(--border);
+  border: 1.5px solid rgba(39, 26, 56, 0.28); /* cercle légèrement visible */
   background: transparent;
   color: var(--grey);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
-.reveal .bottom-bar .nav-arrow:hover { color: var(--violet); border-color: var(--violet); }
+/* hover: ink only (no violet), plus a faint, still translucent white fill
+   inside the circle (kept see-through for elegance) */
+.reveal .bottom-bar .nav-arrow:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background-color: rgba(255, 255, 255, 0.3);
+}
 .reveal .bottom-bar .nav-arrow.disabled { opacity: 0.3; cursor: default; }
-.reveal .bottom-bar .nav-arrow.disabled:hover { color: var(--grey); border-color: var(--border); }
+.reveal .bottom-bar .nav-arrow.disabled:hover {
+  color: var(--grey);
+  border-color: rgba(39, 26, 56, 0.28);
+  background-color: transparent;
+}
 
 /* yellow highlight chip */
 .reveal .chip {
@@ -189,7 +222,7 @@
   vertical-align: top;
 }
 .reveal table.indicators td.code {
-  font-family: "SFMono-Regular", Consolas, monospace;
+  font-family: var(--mono);
   font-size: 17px;
   color: var(--grey);
   white-space: nowrap;
@@ -246,7 +279,7 @@
   max-width: 20em;
 }
 .reveal .chips .chip-code {
-  font-family: "SFMono-Regular", Consolas, monospace;
+  font-family: var(--mono);
   font-size: 17px;
   font-weight: 500;
   border-radius: 8px;
@@ -287,7 +320,7 @@
 .reveal .card-ind .code {
   display: block;
   margin-top: 4px;
-  font-family: "SFMono-Regular", Consolas, monospace;
+  font-family: var(--mono);
   font-size: 12px;
   color: var(--grey);
 }

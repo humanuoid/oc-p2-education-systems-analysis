@@ -13,7 +13,9 @@
     "charts": "uv run python make_charts.py"
   },
   "dependencies": {
+    "@expo-google-fonts/ibm-plex-mono": "0.4.2",
     "@expo-google-fonts/inter": "0.4.2",
+    "@fontsource/ibm-plex-mono": "5.3.0",
     "@fontsource/inter": "5.3.0",
     "reveal.js": "5.2.1"
   }
