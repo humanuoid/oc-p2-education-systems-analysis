@@ -3,65 +3,117 @@
    components (chip, cols, filters, table, families, blocks, chips, charts).
    Per-slide specifics live in slides.css, linked after this file. */
 
+/* main display font: Fraunces — soft serif for titles and key figures
+   (decision 02/12/2026, replaces Plus Jakarta Sans). Weight adapts to the
+   slide type via --title-weight: 500 on dark, 600 on light (lightened the
+   same day at the user's request, against the initial 600/700 advice) */
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-400.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-500.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Inter";
-  src: url("../fonts/inter-700.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-700.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
-/* mono pairing for Inter (numbers, codes), added 01/12/2026 */
+/* text and UI font: Manrope (decision 02/12/2026) — full weight range,
+   softened geometric curves that answer Fraunces without stealing the show */
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-family: "Manrope";
+  src: url("../fonts/manrope-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/ibm-plex-mono-500.woff2") format("woff2");
+  font-family: "Manrope";
+  src: url("../fonts/manrope-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "IBM Plex Mono";
-  src: url("../fonts/ibm-plex-mono-700.woff2") format("woff2");
+  font-family: "Manrope";
+  src: url("../fonts/manrope-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-700.woff2") format("woff2");
   font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("../fonts/manrope-800.woff2") format("woff2");
+  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
 :root {
-  --ink: #271a38;
-  --violet: #7451eb;
-  --violet-dark: color-mix(in srgb, var(--violet) 85%, #000);
-  --yellow: #f2e93f;
-  --grey: #605b68;
-  --border: #dad9dc;
-  --bg-alt: #f6f4fd;
-  --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  /* adaptive colour palette (02/12/2026, replaces the OpenClassrooms violet
+     charter): light slides and dark slides. The photo slides of this deck are
+     dark: they get the .dark class on their section */
+  --bg: #f8fafc;            /* solid slide background, light */
+  --ink: #0f172a;           /* titles and body text on light (>14:1 on --bg) */
+  --subtitle: #475569;      /* secondary text on light */
+  --accent: #2563eb;        /* CTA / accent on light (Couleur 1) */
+  --on-accent: #ffffff;     /* text on the accent */
+  --badge-bg: #ecfdf5;      /* badge / tag (Couleur 2), light */
+  --badge-ink: #065f46;
+  --control: #cbd5e1;       /* pagination dots and arrows, idle */
+  --control-active: #2563eb;
+  --panel: #f1f5f9;         /* soft panel background on light */
+  --border: #e2e8f0;        /* hairlines on light */
+  --title-weight: 600;      /* Fraunces on light slides */
+  /* key figures: Fraunces 700 like the titles (decision 02/12/2026: Fraunces
+     for titles and key figures, Manrope for text, badges and metadata).
+     Fraunces never goes below 20px: small texts stay in Manrope */
+  --num: "Fraunces", Georgia, serif;
+}
+/* dark slide scope: same roles, brighter values (02/12/2026) */
+.reveal .slides section.dark {
+  --bg: #0b1120;
+  --ink: #f8fafc;
+  --subtitle: #94a3b8;
+  --accent: #3b82f6;
+  --badge-bg: #064e3b;
+  --badge-ink: #34d399;
+  --title-weight: 500; /* Fraunces lighter on dark: user asked for less weight */
 }
 
 .reveal {
-  font-family: "Inter", Arial, sans-serif;
+  font-family: "Manrope", Arial, sans-serif;
   background: #ffffff;
   color: var(--ink);
-  font-size: 30px;
+  /* typographic hierarchy (02/12/2026, Fraunces + Manrope): titles 42px
+     (Fraunces 600 on dark / 700 on light, via --title-weight), descriptions
+     17px Manrope 400 line-height 1.55, CTA 15px Manrope 600, badges 12px
+     Manrope 700 uppercase, key figures Fraunces 700 24-32px tabular-nums.
+     Fraunces never below 20px: small texts stay in Manrope */
+  font-size: 17px;
 }
 
 .reveal .slides section {
@@ -73,29 +125,44 @@
 .reveal h1,
 .reveal h2,
 .reveal h3 {
-  font-family: "Inter", Arial, sans-serif;
-  color: var(--violet);
-  font-weight: 700;
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--ink);
+  font-weight: var(--title-weight, 600); /* 600 on dark, 700 on light */
   text-transform: none;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+  letter-spacing: -0.02em; /* slightly tighten big titles */
+  line-height: 1.15;
 }
 
-.reveal h1 { font-size: 72px; }
-.reveal h2 { font-size: 44px; margin: 0 0 28px 0; }
-.reveal h3 { font-size: 28px; }
+.reveal h1 { font-size: 42px; font-weight: var(--title-weight, 600); }
+.reveal h2 { font-size: 42px; margin: 0 0 28px 0; }
+.reveal h3 { font-size: 24px; }
 
 .reveal p,
 .reveal li {
   color: var(--ink);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: 1.55;
 }
 
-.reveal .muted { color: var(--grey); font-size: 22px; }
-.reveal .small { font-size: 20px; }
+.reveal .muted { color: var(--subtitle); font-size: 15px; }
+.reveal .small { font-size: 15px; }
 
-/* bottom bar: wordmark + discreet navigation arrows, translucent white */
+/* bottom bar: band in the deep night blue at 50% opacity with a backdrop
+   blur, light elements inside for contrast (02/12/2026, adaptive palette:
+   the band is window-level, so it keeps one fixed dark treatment). Arrows
+   follow the control colours: idle #cbd5e1, hover the dark accent */
+/* 1px light line on top of the bar, gradient light (left) to dark (right);
+   the light end is kept discreet (02/12/2026) */
+.reveal .bottom-bar::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(248, 250, 252, 0.45), rgba(11, 17, 32, 0.9));
+}
+
 .reveal .bottom-bar {
   position: absolute;
   left: 0;
@@ -107,14 +174,26 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 40px;
-  background: rgba(255, 255, 255, 0.35);
+  background: rgba(11, 17, 32, 0.5);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
+/* word emphasis ("mise en avant", standing rule 02/12/2026): the slide's
+   accent colour AND the title font, always together, plus a size bump
+   (1.15x the carrying text). Only on text >= 20px: small texts stay in
+   Manrope */
+.reveal .em {
+  color: var(--accent);
+  font-family: var(--num);
+  font-size: 1.15em;
+}
+
+/* wordmark: the brand mark keeps the title font (standing rule) */
 .reveal .bottom-bar .wordmark {
+  font-family: var(--num);
   font-weight: 700;
   font-size: 24px;
-  color: var(--violet);
+  color: #ffffff;
   letter-spacing: -0.02em;
 }
 .reveal .bottom-bar .nav-arrows { display: flex; gap: 10px; }
@@ -122,35 +201,38 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1.5px solid rgba(39, 26, 56, 0.28); /* cercle légèrement visible */
+  border: 1.5px solid rgba(203, 213, 225, 0.55); /* circle slightly visible */
   background: transparent;
-  color: var(--grey);
+  color: #cbd5e1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   transition: color 0.15s, border-color 0.15s, background-color 0.15s;
 }
-/* hover: ink only (no violet), plus a faint, still translucent white fill
-   inside the circle (kept see-through for elegance) */
+/* hover: the dark accent takes over (active control colour) */
 .reveal .bottom-bar .nav-arrow:hover {
-  color: var(--ink);
-  border-color: var(--ink);
-  background-color: rgba(255, 255, 255, 0.3);
+  color: #3b82f6;
+  border-color: #3b82f6;
+  background-color: rgba(59, 130, 246, 0.15);
 }
-.reveal .bottom-bar .nav-arrow.disabled { opacity: 0.3; cursor: default; }
+.reveal .bottom-bar .nav-arrow.disabled { opacity: 0.35; cursor: default; }
 .reveal .bottom-bar .nav-arrow.disabled:hover {
-  color: var(--grey);
-  border-color: rgba(39, 26, 56, 0.28);
+  color: #cbd5e1;
+  border-color: rgba(203, 213, 225, 0.55);
   background-color: transparent;
 }
 
-/* yellow highlight chip */
+/* badge / tag (Couleur 2): soft emerald fill, deep emerald ink */
+/* badge / tag (Couleur 2): Manrope 700, 12px uppercase (spec 02/12/2026) */
 .reveal .chip {
   display: inline-block;
-  background: var(--yellow);
-  color: var(--ink);
+  background: var(--badge-bg);
+  color: var(--badge-ink);
   font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   border-radius: 10px;
   padding: 6px 16px;
 }
@@ -170,7 +252,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: var(--yellow);
+  background: var(--accent);
   margin-right: 18px;
   vertical-align: middle;
 }
@@ -193,13 +275,13 @@
 }
 .reveal .filters-row .filter {
   flex: 1;
-  background: var(--bg-alt);
+  background: var(--panel);
   border-radius: 12px;
   padding: 12px 16px;
-  font-size: 19px;
-  line-height: 1.3;
+  font-size: 17px;
+  line-height: 1.5;
 }
-.reveal .filters-row .filter strong { color: var(--violet); white-space: nowrap; }
+.reveal .filters-row .filter strong { color: var(--accent); white-space: nowrap; }
 
 .reveal img.chart-low { max-height: 400px; }
 
@@ -207,13 +289,13 @@
 .reveal table.indicators {
   border-collapse: collapse;
   width: 100%;
-  font-size: 21px;
+  font-size: 17px;
 }
 .reveal table.indicators th {
   text-align: left;
-  color: var(--violet);
+  color: var(--accent);
   font-weight: 700;
-  border-bottom: 3px solid var(--violet);
+  border-bottom: 3px solid var(--accent);
   padding: 8px 14px 8px 0;
 }
 .reveal table.indicators td {
@@ -222,12 +304,11 @@
   vertical-align: top;
 }
 .reveal table.indicators td.code {
-  font-family: var(--mono);
-  font-size: 17px;
-  color: var(--grey);
+  font-size: 14px;
+  color: var(--subtitle);
   white-space: nowrap;
 }
-.reveal table.indicators td.plus { color: var(--violet); font-weight: 700; white-space: nowrap; }
+.reveal table.indicators td.plus { color: var(--accent); font-weight: 700; white-space: nowrap; }
 
 /* three families */
 .reveal .families {
@@ -237,13 +318,13 @@
 }
 .reveal .families .family {
   flex: 1;
-  background: var(--bg-alt);
+  background: var(--panel);
   border-radius: 14px;
   padding: 16px 20px;
-  font-size: 21px;
+  font-size: 17px;
 }
-.reveal .families .family strong { color: var(--violet); display: block; font-size: 24px; margin-bottom: 6px; }
-.reveal .families .family .weight { color: var(--grey); font-size: 18px; }
+.reveal .families .family strong { color: var(--accent); display: block; font-size: 18px; margin-bottom: 6px; }
+.reveal .families .family .weight { color: var(--subtitle); font-size: 15px; }
 
 /* three blocks on the last slide */
 .reveal .blocks {
@@ -256,10 +337,10 @@
   border: 2px solid var(--border);
   border-radius: 14px;
   padding: 18px 20px;
-  font-size: 21px;
+  font-size: 17px;
 }
-.reveal .blocks .block h3 { margin: 0 0 8px 0; font-size: 24px; }
-.reveal .blocks .block.reco { border-color: var(--violet); background: var(--bg-alt); }
+.reveal .blocks .block h3 { margin: 0 0 8px 0; font-size: 20px; }
+.reveal .blocks .block.reco { border-color: var(--accent); background: var(--panel); }
 
 .reveal img.chart {
   display: block;
@@ -279,26 +360,25 @@
   max-width: 20em;
 }
 .reveal .chips .chip-code {
-  font-family: var(--mono);
-  font-size: 17px;
-  font-weight: 500;
+  font-size: 14px;
+  font-weight: 600;
   border-radius: 8px;
   padding: 8px 12px;
-  background: var(--violet);
+  background: var(--accent);
   color: #fff;
 }
 .reveal .chips .chip-code.dropped {
   background: #fff;
-  color: var(--grey);
+  color: var(--subtitle);
   border: 2px solid var(--border);
   text-decoration: line-through;
 }
-.reveal .chips-legend { font-size: 19px; color: var(--grey); }
+.reveal .chips-legend { font-size: 15px; color: var(--subtitle); }
 .reveal .chips-legend .swatch {
   display: inline-block; width: 14px; height: 14px; border-radius: 4px;
   vertical-align: -1px; margin: 0 6px 0 14px;
 }
-.reveal .chips-legend .swatch.kept { background: var(--violet); }
+.reveal .chips-legend .swatch.kept { background: var(--accent); }
 .reveal .chips-legend .swatch.dropped { background: #fff; border: 2px solid var(--border); }
 
 /* slide 3: grid of the 14 selected indicators, in plain French */
@@ -309,20 +389,19 @@
   margin-top: 8px;
 }
 .reveal .card-ind {
-  background: var(--bg-alt);
-  border-left: 5px solid var(--violet);
+  background: var(--panel);
+  border-left: 5px solid var(--accent);
   border-radius: 10px;
   padding: 10px 14px;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.25;
 }
 .reveal .card-ind strong { display: block; color: var(--ink); }
 .reveal .card-ind .code {
   display: block;
   margin-top: 4px;
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--grey);
+  font-size: 14px;
+  color: var(--subtitle);
 }
 
 /* slide 4: family boxes with plain-language items */
@@ -338,18 +417,37 @@
   padding: 6px 10px;
   margin: 6px 0;
   font-size: 17px;
-  line-height: 1.3;
+  line-height: 1.5;
 }
 .reveal .families .family .count {
   display: inline-block;
   margin-top: 6px;
-  background: var(--violet);
+  background: var(--accent);
   color: #fff;
   font-weight: 700;
-  font-size: 15px;
+  font-size: 14px;
   border-radius: 999px;
   padding: 3px 12px;
 }
+
+/* rule: numbers inside slide titles use the display font like the whole title */
+/* key figures rule */
+.reveal h1 .num, .reveal h2 .num, .reveal h3 .num { font-family: var(--num); }
+
+/* numbers and key figures in the display font Fraunces (--num), no thousands
+   separator, SVG text uses fill.
+   Chart layout rule: values inside the bars */
+/* key figures in the cards: Fraunces, lighter weight like the titles
+   (02/12/2026), 66px poster size, tabular numerals */
+.reveal .chart-value-in {
+  font-family: var(--num);
+  font-size: 66px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.reveal .chart-value-in.dark { fill: var(--ink); }
+.reveal .chart-value-in.light { fill: #ffffff; }
+.reveal .chart-delta { font-size: 14px; font-weight: 500; fill: var(--subtitle); }
 
 /* slide change: light fade (configured in main.js), 150 ms, nothing else moves */
 .reveal .slides section,

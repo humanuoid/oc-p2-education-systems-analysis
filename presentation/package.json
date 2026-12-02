@@ -9,14 +9,12 @@
     "prestart": "node scripts/sync-vendor.mjs",
     "prebuild": "node scripts/sync-vendor.mjs",
     "start": "node scripts/serve.mjs",
-    "build": "node scripts/build.mjs",
-    "charts": "uv run python make_charts.py"
+    "build": "node scripts/build.mjs"
   },
   "dependencies": {
-    "@expo-google-fonts/ibm-plex-mono": "0.4.2",
-    "@expo-google-fonts/inter": "0.4.2",
-    "@fontsource/ibm-plex-mono": "5.3.0",
-    "@fontsource/inter": "5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "d3": "^7.9.0",
     "reveal.js": "5.2.1"
   }
 }

@@ -1,6 +1,7 @@
 // Builds the final deliverable: one self-contained HTML file at dist/index.html.
-// Inlines reveal.js + notes plugin + main.js, both stylesheets, the woff2 fonts
-// (base64 data URIs) and the chart SVGs (base64 data URIs).
+// Inlines reveal.js + notes plugin + d3 + the deck scripts, both stylesheets and
+// the woff2 fonts (base64 data URIs). Charts are inline SVG rendered at runtime
+// by assets/js/charts.js, so there is nothing to inline for them.
 // The livereload client is NOT included: it is injected by serve.mjs only.
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -8,7 +9,6 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (p) => readFileSync(join(root, p));
-const b64 = (p) => read(p).toString("base64");
 
 // vendor + woff2 fonts are npm-generated (scripts/sync-vendor.mjs, run by the
 // prebuild hook); fail with a clear message if they are missing
@@ -36,11 +36,6 @@ html = html.replace(/<link rel="stylesheet" href="([^"]+)">/g, (m, href) => {
 html = html.replace(/<script src="([^"]+)"><\/script>/g, (m, src) => {
   const js = read(src).toString("utf8").replace(/<\/script/gi, "<\\/script");
   return `<script>\n${js}\n</script>`;
-});
-
-// chart images -> base64 data URIs
-html = html.replace(/src="(assets\/charts\/[^"]+\.svg)"/g, (m, src) => {
-  return `src="data:image/svg+xml;base64,${b64(src)}"`;
 });
 
 mkdirSync(join(root, "dist"), { recursive: true });

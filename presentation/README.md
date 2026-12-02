@@ -7,31 +7,36 @@ Deck reveal.js « Quels pays pour academy ? » — voir `SPECS.md` pour la chart
 ```
 presentation/
   index.html            le deck (ne référence que des fichiers sous assets/)
-  Makefile              raccourcis : make / make build / make charts / make clean
+  Makefile              raccourcis : make / make build / make clean
   package.json          dépendances npm + scripts
   package-lock.json     versions verrouillées (commité)
   scripts/
-    sync-vendor.mjs     copie reveal.js + fonts depuis node_modules vers assets/
+    sync-vendor.mjs     copie reveal.js + d3 + fonts woff2 depuis node_modules vers assets/
     serve.mjs           serveur statique zero-dep avec live reload (SSE)
     build.mjs           compile le livrable final : dist/index.html autonome
   assets/               racine statique servie au navigateur
     css/custom.css      structure générale : charte academy, composants réutilisables
     css/slides.css      spécificités de toutes les slides (une section par slide)
     js/main.js          initialisation reveal.js
+    js/charts.js        graphiques D3 en SVG inline (une fonction par slide à graphique)
     js/livereload.js    client live reload (injecté par serve.mjs uniquement)
-    fonts/              100 % généré depuis npm : woff2 (@fontsource/inter, deck) + ttf (@expo-google-fonts/inter, matplotlib)
+    fonts/              100 % généré depuis npm : woff2 (@fontsource/inter + ibm-plex-mono)
     vendor/reveal/      reveal.css, reveal.js, notes.js copiés depuis npm
-    charts/             SVG générés par make_charts.py (commitées : les CSV data/ ne le sont pas)
-    img/                visuels dessinés à la main (ex. signpost.svg, libre de droit)
-  make_charts.py        régénère assets/charts/ depuis data/output/
+    vendor/d3/          d3.min.js copié depuis npm
+    img/                visuels (ex. slide-1.png, slide-2.png, nommage par slide)
   dist/                 build généré (ignoré par git)
 ```
 
 Sont ignorés par git (`.gitignore`) et **régénérés par `npm install`** (postinstall,
 plus les hooks `prestart`/`prebuild`) : `node_modules/`, `assets/vendor/`,
 `assets/fonts/` (entièrement), `dist/`. Aucune font n'est commitée : les woff2
-viennent de `@fontsource/inter`, les TTF de `@expo-google-fonts/inter` (matplotlib/
-FreeType ne lit ni woff2 ni woff, testé).
+viennent de `@fontsource/inter` et `@fontsource/ibm-plex-mono`.
+
+## Graphiques
+
+Les slides à graphique les rendent en **SVG inline avec D3** (`assets/js/charts.js`,
+une fonction par slide, viewBox 1280x720 plein écran). Les chiffres affichés sont
+ceux calculés dans les notebooks (commentés dans `charts.js`).
 
 ## Commandes
 
@@ -39,10 +44,9 @@ FreeType ne lit ni woff2 ni woff, testé).
 | --- | --- |
 | `make` ou `make start` | installe les deps si besoin, resynchronise vendor + fonts woff2 (`prestart`), sert le deck sur http://localhost:8080 avec **live reload** |
 | `make build` | resynchronise vendor + fonts woff2 (`prebuild`), puis compile le livrable final : `dist/index.html` (HTML unique et autonome) |
-| `make charts` | régénère les SVG dans `assets/charts/` depuis `data/output/` |
 | `make clean` | supprime `dist/` |
 
-Équivalents npm : `npm start`, `npm run build`, `npm run charts`, `npm run vendor`. Les scripts `start` et `build` resynchronisent toujours `assets/vendor/` et les woff2 avant de tourner, donc les fonts sont présents que le deck soit servi ou buildé.
+Équivalents npm : `npm start`, `npm run build`, `npm run vendor`. Les scripts `start` et `build` resynchronisent toujours `assets/vendor/` et les woff2 avant de tourner, donc les fonts sont présents que le deck soit servi ou buildé.
 
 Ouvrir `index.html` directement en `file://` fonctionne aussi (scripts classiques, pas de modules).
 

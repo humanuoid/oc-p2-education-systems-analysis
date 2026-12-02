@@ -12,34 +12,74 @@
   <div class="reveal">
     <div class="slides">
 
-      <!-- 1 · titre sur photo (assets/img/slide-1.png, nommage par slide) : image légèrement
-           dépassée (bonne définition) et fenêtre ancrée à gauche / 55 % en CSS uniquement
-           (jamais modifiée) -> l'image est croppée sur ses bords droit et bas, PAS le
-           personnage : le ciel remplit le haut de la slide, le perso reste entier en
-           bas à droite -->
-      <section class="title-slide"
-               data-background-image="assets/img/slide-1.png"
-               data-background-size="105% auto"
-               data-background-position="left 35%">
+      <!-- 1 · titre sur photo (assets/img/slide-1.jpg, nommage par slide) : globe sur fond
+      sombre, slide sombre (class dark), titre en blanc #F8FAFC sur 4 lignes.
+      Recadrage en CSS uniquement (jamais modifiée) : "auto 100%" + ancrée à
+      droite + fond de secours #0b1120 -> le globe reste ENTIER (l'image 3:2 est
+      plus haute que la slide 16:9) et la bande restante à gauche est remplie de
+      la couleur de fond de la photo (noir, jonction invisible), la slide est
+      entièrement couverte ; dégradé sombre depuis la gauche (règle overlay,
+      slides.css) accueille le titre -->
+      <section class="title-slide dark"
+               data-background-image="assets/img/slide-1.jpg"
+               data-background-size="auto 100%"
+               data-background-position="right center"
+               data-background-color="#0b1120">
         <div class="title-text">
-          <h1>Quels pays pour l'expansion<br>internationale d'academy&nbsp;?</h1>
+          <h1>Quels pays<br>pour l'<span class="em">expansion<br>internationale</span><br>d'academy&nbsp;?</h1>
         </div>
       </section>
 
-      <!-- 2 · situation : illustration choisie par l'utilisateur (personnage écrasé
-           sous une pile de livres). Fond en data-background-* : reveal.js couvre toute
-           la fenêtre avec (pas de bandes), recadrage en CSS uniquement, l'image n'est
-           jamais modifiée à la source : 115% auto + left bottom, le personnage reste
-           entier en bas à gauche, le haut et la droite de l'image (fond dégradé) sont
-           rognés, la pile de livres remplit la droite de la slide -->
+      <!-- 2 · situation : illustration choisie par l'utilisateur (feuille de
+           chiffres CSV, crédit dans CREDITS.md). Fond en data-background-* :
+           recadrage en CSS uniquement, l'image n'est jamais modifiée à la source.
+           cover + left bottom : en reveal.js 5.x la couche de fond fait la taille
+           de la FENETRE (pas de la slide 16:9), cover la remplit à toute forme
+           de fenêtre. Slide CLAIRE (02/12/2026, l'inversion CSS est retirée) :
+           dégradé clair #F8FAFC posé depuis le côté du texte (à droite, miroir
+           270deg, règle overlay, slides.css), la photo reste telle quelle -->
       <section class="situation-slide"
-               data-background-image="assets/img/slide-2.png"
-               data-background-size="115% auto"
+               data-background-image="assets/img/slide-2.jpg"
+               data-background-size="cover"
                data-background-position="left bottom">
         <div class="hero">
           <p class="big-number">3665</p>
-          <h2>Des milliers d'indicateurs,<br>lesquels comptent pour academy&nbsp;?</h2>
+          <h2>Des milliers d'indicateurs,<br>lesquels comptent<br>pour academy&nbsp;?</h2>
         </div>
+      </section>
+
+      <!-- 3 · perturbation : illustration choisie par l'utilisateur (balai sur
+           parquet sombre, Neal E. Johnson, crédit dans CREDITS.md). Fond en
+           data-background-* : recadrage en CSS uniquement (image jamais
+           modifiée, jamais déformée). auto 160% + left 55% : un zoom vertical
+           crée du jeu horizontal (à cover, l'image colle exactement à la
+           largeur en 16:9, impossible d'y décaler le balai) ; ancrée à gauche,
+           la photo pousse le balai vers la droite (tête vers 75-90% de la
+           slide), le bois sombre de gauche accueille les cartes ; couvre toute
+           forme de fenêtre jusqu'à ~2.4:1 de ratio. Contenu validé le
+           02/12/2026 (remplace la grille de 14 cartes prévue au storyboard du
+           01/12) : titre + sous-titre en blanc, deux cartes verre translucides
+           groupées à gauche (remplies par assets/js/charts.js, notebook 02
+           section 3.5 : 2682 indicateurs, 13 thèmes gardés sur 37, flèche −983
+           retirée) ; les thèmes gardés sont détaillés dans les notes (aside) -->
+      <section class="topics-slide dark"
+               data-background-image="assets/img/slide-3.jpg"
+               data-background-size="auto 160%"
+               data-background-position="left 55%">
+        <h2>Un premier coup de balai s'imposait...</h2>
+        <p class="subtitle"><span class="em">13 thèmes</span> décrivent notre marché<br>et seulement <span class="em"><span class="num">983</span> indicateurs de moins...</span></p>
+        <div class="chart-bottom" id="chart-topics"></div>
+        <aside class="notes">
+          <p>Parmi les 3665 indicateurs, on garde 13 thèmes sur 37 : 2682 indicateurs.</p>
+          <p>Ceux qui décrivent un marché pour des cours en ligne, du lycée à l'université :</p>
+          <ul>
+            <li>niveau des élèves : acquis scolaires (1046), niveau d'éducation (733), alphabétisation (32) ;</li>
+            <li>lycée et université : enseignement secondaire (256), supérieur (158), enseignants (137) ;</li>
+            <li>population : 213 ;</li>
+            <li>moyens du pays : dépenses d'éducation (93), parité de pouvoir d'achat (6), comptes nationaux (6), infrastructure : communications (2).</li>
+          </ul>
+          <p>Écartés : les 215 indicateurs SABER (notes de 1 à 4 sur le cadre politique, sans nombre d'élèves ni pouvoir d'achat) et les thèmes hors éducation (santé, emploi, protection sociale).</p>
+        </aside>
       </section>
 
     </div>
@@ -58,6 +98,8 @@
 
   <script src="assets/vendor/reveal/reveal.js"></script>
   <script src="assets/vendor/reveal/notes.js"></script>
+  <script src="assets/vendor/d3/d3.min.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/charts.js"></script>
 </body>
 </html>

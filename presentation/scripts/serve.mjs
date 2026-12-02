@@ -75,12 +75,12 @@ createServer(async (req, res) => {
 const watchDirs = [
   ".",
   "assets",
-  "assets/charts",
   "assets/css",
   "assets/js",
   "assets/fonts",
   "assets/vendor",
   "assets/vendor/reveal",
+  "assets/vendor/d3",
   "scripts",
 ];
 let timer = null;
