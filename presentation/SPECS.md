@@ -6,8 +6,7 @@ Version validée avec l'utilisateur le 30/11/2026. Charte inspirée d'OpenClassr
 
 - Deck en **reveal.js** (HTML), dossier `presentation/` : `index.html` + `assets/` (racine statique unique : `css/custom.css` = structure générale (charte, composants réutilisables) et `css/slides.css` = spécificités de toutes les slides (une section par slide), liés dans cet ordre ; `js/` dont `charts.js` = graphiques D3 en SVG inline, `fonts/` et `vendor/reveal/` copiés depuis npm par `scripts/sync-vendor.mjs` et ignorés par git), `scripts/` (sync vendor, serveur local avec live reload, build du HTML autonome), `Makefile`, `package.json` / `package-lock.json`. Dépendances npm : `reveal.js` 5.2.1, `d3`, `@fontsource/fraunces` + `@fontsource/inter` (woff2 pour le deck). Aucune font n'est commitée. Le build final est `dist/index.html`.
 - Livrables : le deck reveal.js servi en local (`make start`, live reload) pour itérer sur les slides, et le build compilé autonome `dist/index.html` (`make build` / `npm run build`).
-- Notes de speech : page dédiée dans **Notion** (source), copiées dans les `<aside class="notes">` de chaque slide (jour J, touche S dans reveal.js). Les slides 3 à 6 contiennent déjà des notes de travail dans `index.html` ; les notes finales des slides 1, 2, 7 et 8 restent à compléter depuis Notion.
-- Graphiques : **recréés en propre**, générés dans le navigateur par D3 depuis `assets/js/charts.js`, en SVG inline et stylés selon la charte. Pas de générateur Python, pas de SVG statiques issus de matplotlib et pas de screenshots bruts de notebooks.
+
 
 
 ### 1bis. Cadrage 16:9, rendus d'inspection et export PDF (règle 02/12/2026)
@@ -34,7 +33,7 @@ Palette adaptative (02/12/2026, remplace la charte violette OpenClassrooms : le 
 | Contrôles (flèches / dots) | `#CBD5E1` (actif `#2563EB`) | `#334155` (actif `#3B82F6`) | Pagination et flèches discrètes |
 | Panneaux / bordures (clair) | `#F1F5F9` / `#E2E8F0` | — | Panneaux doux et filets, tons slate (choix cohérent avec la palette, non spécifié) |
 
-- Code couleur des familles, réutilisé sur les slides 6 et 7 : capacité client `#0E7490` / `#67E8F9` (clair / sombre), taille du marché `#0F766E` / `#2DD4BF`, culture éducative `#C2410C` / `#FB923C`. Ces couleurs différencient les familles sans changer leur poids.
+- Code couleur des familles, réutilisé sur les slides 6, 7, 8 et les annexes : capacité client `#0369A1` / `#38BDF8` (clair / sombre), taille du marché `#0F766E` / `#2DD4BF`, culture éducative `#C2410C` / `#FB923C`. Ces couleurs différencient les familles sans changer leur poids.
 - Polices (03/12/2026, remplace Plus Jakarta Sans / JetBrains Mono) : **deux polices seulement**, via packages fontsource — **Fraunces** (sérif doux, empattements organiques) pour les titres et les chiffres clés, **Inter Variable** (sans-sérif neutre, graisses 100-900) pour le texte courant, les badges et l'UI.
 - Hiérarchie typographique (02/12/2026, appliquée strictement ; desktop / mobile) :
 
@@ -59,8 +58,8 @@ Palette adaptative (02/12/2026, remplace la charte violette OpenClassrooms : le 
 ## 3. Règles de lisibilité (fiche "Le support de présentation")
 
 - 1 idée par slide, ~6 mots ou une phrase courte maximum sur la slide.
-- 1 minute de parole par slide maximum ; deck de 8 slides (révision 03/12/2026 : la fenêtre temporelle s'insère en 3, le tri est réparti entre les slides 4 et 5, les familles sont présentées en 6, le score en 7 et la conclusion en 8) pour une présentation devant décideurs + questions.
-- Le texte à dire vit dans les notes de la slide, jamais sur la slide.
+- 1 minute de parole par slide maximum ; deck principal de 8 slides, avec annexes séparées (révision 03/12/2026 : la fenêtre temporelle s'insère en 3, le tri est réparti entre les slides 4 et 5, les familles sont présentées en 6, le score en 7 et la conclusion en 8) pour une présentation devant décideurs + questions.
+- Le texte à dire vit dans les notes de speech (hors du projet), jamais sur la slide.
 - Graphiques : axes X et Y lisibles, un message annoté par graphique, donnée traduite en sens quand pertinent.
 
 ### Compréhension autonome, public non data (ajout 01/12/2026)
@@ -83,13 +82,14 @@ Audience : Mark et des décideurs non techniciens. Héros du récit : academy. R
 | 5 | Péripétie | Pourquoi 5 indicateurs sont écartés | Cinq indicateurs redondants sont écartés au profit de mesures plus directement liées au marché potentiel | Paires écarté / retenu |
 | 6 | Péripétie | Les 9 indicateurs en trois familles | Les 9 se rangent en 3 familles : capacité client, taille du marché et culture éducative (notebook 04, section 4.1) | 3 zones typographiques, indicateurs en grille libre, sans compteur |
 | 7 | Dénouement | Trois familles, un poids égal | Présenter la règle de calcul sans révéler le classement : les trois familles pèsent chacune 1/3, malgré une composition de 2, 2 et 5 indicateurs. Montrer la conséquence en langage simple : « Le nombre d'indicateurs ne décide pas du poids. » Les fractions individuelles et le détail du calcul restent dans les notes ; les rangs, les pays complets et le classement restent dans les notes ou sur la slide 8 | Image `assets/img/slide-7.jpg` en fond, cadrée et fondue en CSS uniquement ; composition typographique avec les chiffres `2 / 2 / 5` et les noms courts `Client / Marché / Culture` codés par couleur ; aucune liste de pays ni résultat |
-| 8 | Résolution | Pistes concrètes | **À produire.** Recommandation fondée sur le top 5 (USA, GBR, FRA, KOR, JPN), croisement avec les top 5 par indicateur, indicateurs de suivi, limites (23,7 % de couples sur 1-2 ans, projections 2020-2100) et « Questions ? » | 3 blocs HTML/CSS, sans graphique |
+| 8 | Résolution | Le top 5 des pays à retenir | Présenter directement le classement final (USA, GBR, KOR, JPN, DEU), avec les trois indices par famille et l'indice global, puis rappeler en une phrase que l'indice global est leur moyenne | Photo `assets/img/slide-8.jpg` en fond, voile clair et tableau HTML/CSS translucide, sans graphique |
+| A1 | Annexe | Les top 5 par famille | Détailler les top 5 de capacité client, taille du marché et culture éducative, sans modifier le top 5 global de la slide 8 | Trois blocs HTML/CSS, sans graphique |
 
 ## 5. Production des visuels (D3 dans `assets/js/charts.js`)
 
 - Les graphiques sont dessinés dans le navigateur avec la dépendance D3 déjà installée (`assets/vendor/d3/d3.min.js`) et le code du deck (`assets/js/charts.js`). Chaque visuel est un SVG inline créé par une fonction dédiée, avec un `viewBox` stable et un conteneur HTML identifié dans `index.html`. Aucun générateur Python, aucune dépendance matplotlib et aucun fichier SVG statique ne doit être réintroduit.
 - Visuels D3 existants : slide 3 (`#chart-years`, frise temporelle) et slide 4 (`#chart-waterfall`, cascade 3665 → 14). Les slides 5, 6, 7 et 8 sont en HTML/CSS ; la slide 7 reste volontairement typographique, sans graphique.
-- Les valeurs affichées sont calculées et vérifiées à partir des notebooks ; elles sont documentées dans les commentaires de `charts.js`. Pour le score : familles de 2, 2 et 5 indicateurs, chacune à 1/3 ; les poids individuels 1/6 et 1/15 sont expliqués dans les notes, pas sur la slide. Les 214 pays du tableau réduit et les 134 pays complets restent des informations de notes.
+- Les valeurs affichées sont calculées et vérifiées à partir des notebooks ; elles sont documentées dans les commentaires de `charts.js`. Pour le score : familles de 2, 2 et 5 indicateurs, chacune à 1/3 ; les poids individuels 1/6 et 1/15 sont expliqués dans les notes, pas sur la slide. Le score de rang, où le plus faible est le meilleur, est traduit sur la slide 8 en indice relatif `100 × (214 - score) / (214 - 1)` ; cette transformation ne change pas l'ordre. Les 214 pays du tableau réduit et les 134 pays complets restent des informations de notes.
 - Style charte : fond `#F8FAFC`, texte `#0F172A`, accent `#2563EB` (Couleur 1), badge `#ECFDF5`/`#065F46` (Couleur 2), police Inter Variable (texte) et Fraunces (titres et chiffres), grandes tailles pour la lisibilité en présentation.
 - Un graphique = une idée : titre portant le message, annotation du point clé, pas de légende superflue, axes X/Y nommés et lisibles, et donnée traduite en un sens concret quand c'est plus parlant. La slide 7 explique la pondération, sans afficher le classement ; le sens du rang et le filtre des pays complets vivent dans les notes.
 - Tout chiffre affiché sur une slide existe dans les notebooks.

@@ -71,6 +71,4 @@ fichier seul suffit, sans serveur ni dossier `assets/`.
 reveal. Règle complète (cadrage 16:9, calques photo, pièges du print) :
 `SPECS.md` §1bis.
 
-## Notes de speech
 
-Touche `S` dans reveal.js (plugin notes). Source : page Notion dédiée, copiée dans les `<aside class="notes">` de chaque slide.

@@ -68,9 +68,9 @@
            internet) ; la timeline D3 (assets/js/charts.js, #chart-years)
            dessine les mesures 2000-2015 (points de plus en plus gros : les
            années récentes pèsent plus), le trou 2015-2020 (données trop
-           incomplètes, détaillé dans les notes de la slide suivante) et les
-           projections 2020+ ; la mécanique (moyenne pondérée) vit dans les
-           notes, jamais sur la slide -->
+           incomplètes) et les
+           projections 2020+ ; la mécanique (moyenne pondérée) n'apparaît
+           jamais sur la slide -->
       <section class="years-slide"
                data-background-image="assets/img/slide-3.jpg"
                data-background-size="cover"
@@ -78,11 +78,6 @@
         <h2>Notre marché naît<br>avec <span class="em">internet</span></h2>
         <div class="chart-years" id="chart-years"></div>
         <p class="hook"><span class="em">Le présent pèse plus</span><br>que le passé.</p>
-        <aside class="notes">
-          <p>academy vend des cours en ligne : avant l'avènement d'internet en 2000, pas de marché, donc nos données commencent en 2000.</p>
-          <p>Nous mesurons 2000-2015 ; au-delà, les données sont trop incomplètes (détails dans les notes de la slide suivante, le grand tri). Pour le futur, EdStats fournit des projections à partir de 2020.</p>
-          <p>Pour le score final, chaque année ne pèse pas pareil : moyenne pondérée — les années récentes comptent plus, comme un bulletin où les dernières notes comptent plus que celles de sixième.</p>
-        </aside>
       </section>
 
       <!-- 4 · perturbation : loupe sur fond sombre (slide-4.jpg, même photo
@@ -98,16 +93,6 @@
         <h2>Comment on arrive<br>à <span class="em">14</span> indicateurs</h2>
         <p class="subtitle">Parmi les <span class="em">3665</span>,<br><span class="em">14</span> passent<br>les filtres.</p>
         <div class="chart-waterfall" id="chart-waterfall"></div>
-        <aside class="notes">
-          <p>Le tri complet, du brut aux 14 retenus, en trois passes. Tous les chiffres viennent du notebook 02.</p>
-          <ul>
-            <li>départ : 3665 indicateurs bruts EdStats (EdStatsSeries.csv, section 3.5) ;</li>
-            <li>première passe : 13 thèmes sur 37 décrivent un marché pour des cours en ligne ; 2682 gardés, 983 écartés (les 215 SABER et les thèmes hors éducation : santé, emploi, protection sociale) ;</li>
-            <li>deuxième passe : seuil Q3 de complétude (22,5 % d'années renseignées) ; 662 gardés, 2020 écartés car trop peu renseignés ;</li>
-            <li>troisième passe : la pertinence métier choisit la dimension (internet, population d'âge, taux de scolarisation, projections, richesse) et la complétude départage dans chaque groupe ; 14 gardés, 648 écartés.</li>
-          </ul>
-          <p>Les 13 thèmes gardés : acquis scolaires (1046), niveau d'éducation (733), alphabétisation (32), enseignement secondaire (256), supérieur (158), enseignants (137), population (213), dépenses d'éducation (93), parité de pouvoir d'achat (6), comptes nationaux (6), infrastructure : communications (2).</p>
-        </aside>
       </section>
 
       <!-- 5 · paires écarté / retenu : 14 → 9, les 5 indicateurs redondants
@@ -184,15 +169,6 @@
             </div>
           </div>
         </div>
-        <aside class="notes">
-          <p>Trois décisions d'écrêtage, notebook 03 section 4.</p>
-          <ul>
-            <li>SE.SEC.ENRL.GC et SE.TER.ENRL (effectifs scolarisés) : corrélés à &gt; 0,98 / 0,97 avec les populations d'âge (SP.*) — les effectifs mesurent les inscrits, les populations d'âge mesurent le marché total ; on garde les populations d'âge car academy peut toucher des non-scolarisés ;</li>
-            <li>PRJ.MYS.0T19.MF et PRJ.MYS.15UP.MF : corrélées à &gt; 0,88 avec PRJ.MYS.1519.MF (15-19 ans) — on garde les 15-19 ans, cœur de cible d'academy ;</li>
-            <li>SE.TOT.ENRR (taux total primaire-supérieur) : corrélé à &gt; 0,87 avec les taux par niveau (lycée et supérieur) — le taux total dilue l'information, on garde les deux taux ciblés.</li>
-          </ul>
-          <p>Résultat : 9 indicateurs faiblement corrélés entre eux (11 paires encore au-dessus de 0,70, toutes préservées par décision métier : IT.NET avec les taux de sco, PIB/hab. avec taux et projections, les deux populations d'âge entre elles). La heatmap complète est disponible pour les questions.</p>
-        </aside>
       </section>
 
       <!-- 6 · familles d'indicateurs : les 9 indicateurs retenus, regroupés
@@ -223,15 +199,6 @@
             <p class="fam6-indicators">Scolarisation, années d'études, encadrement enseignant et dépenses publiques.</p>
           </div>
         </div>
-        <aside class="notes">
-          <p>Les 9 indicateurs sont regroupés en trois familles complémentaires.</p>
-          <ul>
-            <li>La capacité client combine l'accès à Internet et le pouvoir d'achat.</li>
-            <li>La taille du marché estime le volume de la population d'âge étudiante.</li>
-            <li>La culture éducative rassemble les taux de scolarisation, les années d'études projetées, le nombre d'élèves par enseignant et les dépenses publiques d'éducation.</li>
-          </ul>
-          <p>Le notebook 04 donne à chaque famille le même poids dans le score final, malgré un nombre différent d'indicateurs.</p>
-        </aside>
       </section>
 
       <!-- 7 · trois familles, un poids égal : balance visuelle pour les 3
@@ -256,19 +223,119 @@
           <span>Une famille plus riche en indicateurs</span><br>
           <strong>ne pèse pas plus dans la balance.</strong>
         </p>
-        <aside class="notes">
-          <p>Choix du poids égal par famille : sans ce choix, la culture éducative (5 indicateurs) pèserait 5/9 du score contre 2/9 pour chacune des deux autres. Elle dominerait.</p>
-          <p>Mécanisme de calcul :</p>
-          <ol>
-            <li>Pour chaque indicateur, on classe les pays du meilleur au moins bon : rang 1 = meilleure valeur.</li>
-            <li>Moyenne des rangs dans chaque famille.</li>
-            <li>Score du pays = moyenne des 3 moyennes de famille.</li>
-          </ol>
-          <p>Seuls les 134 pays renseignés sur les 9 indicateurs sont classés (sur les 214 du tableau réduit). Le classement est présenté sur la prochaine slide.</p>
-        </aside>
       </section>
 
-    </div>
+        <!-- 8 · conclusion : top 5 et lecture très courte de l'indice. -->
+        <section class="index-slide"
+                 data-background-image="assets/img/slide-8.jpg"
+                 data-background-size="cover"
+                 data-background-position="center center"
+                 data-background-color="#f8fafc">
+          <h2>Le top <span class="em">5</span> des pays<br>à retenir.</h2>
+          <div class="index-ranking">
+            <div class="index-ranking-header">
+              <span class="index-ranking-spacer" aria-hidden="true"></span>
+              <div class="index-column-heads">
+                <span class="index-column-head index-column-head--client">Client</span>
+                <span class="index-column-head index-column-head--market">Marché</span>
+                <span class="index-column-head index-column-head--culture">Culture</span>
+                <span class="index-column-head index-column-head--global">Global</span>
+              </div>
+            </div>
+            <ol class="index-list">
+              <li class="index-list-row index-list-row--first">
+                <span class="index-rank">01</span>
+                <span class="index-country">États-Unis <small>USA</small></span>
+                <strong class="index-cell index-cell--client">91,1</strong>
+                <strong class="index-cell index-cell--market">98,6</strong>
+                <strong class="index-cell index-cell--culture">76,9</strong>
+                <strong class="index-cell index-cell--global">88,9</strong>
+              </li>
+              <li class="index-list-row">
+                <span class="index-rank">02</span>
+                <span class="index-country">Royaume-Uni <small>GBR</small></span>
+                <strong class="index-cell index-cell--client">92,5</strong>
+                <strong class="index-cell index-cell--market">89,9</strong>
+                <strong class="index-cell index-cell--culture">76,8</strong>
+                <strong class="index-cell index-cell--global">86,4</strong>
+              </li>
+              <li class="index-list-row">
+                <span class="index-rank">03</span>
+                <span class="index-country">Corée du Sud <small>KOR</small></span>
+                <strong class="index-cell index-cell--client">87,3</strong>
+                <strong class="index-cell index-cell--market">86,4</strong>
+                <strong class="index-cell index-cell--culture">76,1</strong>
+                <strong class="index-cell index-cell--global">83,3</strong>
+              </li>
+              <li class="index-list-row">
+                <span class="index-rank">04</span>
+                <span class="index-country">Japon <small>JPN</small></span>
+                <strong class="index-cell index-cell--client">89,7</strong>
+                <strong class="index-cell index-cell--market">93,0</strong>
+                <strong class="index-cell index-cell--culture">65,1</strong>
+                <strong class="index-cell index-cell--global">82,6</strong>
+              </li>
+              <li class="index-list-row">
+                <span class="index-rank">05</span>
+                <span class="index-country">Allemagne <small>DEU</small></span>
+                <strong class="index-cell index-cell--client">90,8</strong>
+                <strong class="index-cell index-cell--market">89,9</strong>
+                <strong class="index-cell index-cell--culture">66,2</strong>
+                <strong class="index-cell index-cell--global">82,3</strong>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- A1 · annexe : détail des trois classements par famille. -->
+        <section class="appendix-family-slide"
+                 data-background-color="#f8fafc">
+          <div class="appendix-kicker">Annexe · détail par famille</div>
+          <h2>Les top <span class="em">5</span><br>par famille.</h2>
+          <div class="family-rankings">
+            <div class="family-ranking family-ranking--client">
+              <div class="family-ranking-header">
+                <h3>Capacité client</h3>
+                <span>Indice</span>
+              </div>
+              <ol>
+                <li><span>Norvège</span><strong>99,1</strong></li>
+                <li><span>Luxembourg</span><strong>98,4</strong></li>
+                <li><span>Danemark</span><strong>96,7</strong></li>
+                <li><span>Suède</span><strong>96,5</strong></li>
+                <li><span>Suisse</span><strong>96,5</strong></li>
+              </ol>
+            </div>
+            <div class="family-ranking family-ranking--market">
+              <div class="family-ranking-header">
+                <h3>Taille du marché</h3>
+                <span>Indice</span>
+              </div>
+              <ol>
+                <li><span>Inde</span><strong>100,0</strong></li>
+                <li><span>États-Unis</span><strong>98,6</strong></li>
+                <li><span>Indonésie</span><strong>98,6</strong></li>
+                <li><span>Pakistan</span><strong>98,6</strong></li>
+                <li><span>Brésil</span><strong>97,4</strong></li>
+              </ol>
+            </div>
+            <div class="family-ranking family-ranking--culture">
+              <div class="family-ranking-header">
+                <h3>Culture éducative</h3>
+                <span>Indice</span>
+              </div>
+              <ol>
+                <li><span>Nouvelle-Zélande</span><strong>87,6</strong></li>
+                <li><span>Danemark</span><strong>79,9</strong></li>
+                <li><span>Norvège</span><strong>78,5</strong></li>
+                <li><span>Finlande</span><strong>78,3</strong></li>
+                <li><span>Israël</span><strong>77,3</strong></li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+      </div>
     <div class="bottom-bar">
       <span class="wordmark">academy</span>
       <div class="nav-arrows">
@@ -283,7 +350,6 @@
   </div>
 
   <script src="assets/vendor/reveal/reveal.js"></script>
-  <script src="assets/vendor/reveal/notes.js"></script>
   <script src="assets/vendor/d3/d3.min.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/charts.js"></script>

@@ -707,3 +707,345 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
   color: var(--ink);
   font-weight: 600;
 }
+
+/* ------------------------------------------------------------------ */
+/* slide 8 (conclusion : indice de potentiel + top 5)                 */
+/* ------------------------------------------------------------------ */
+
+.reveal .slides section.index-slide {
+  height: 100%;
+  background: transparent;
+}
+
+.reveal .slides section.index-slide h2 {
+  color: var(--ink);
+  font-size: 48px;
+  margin: -8px 0 0;
+  width: 720px;
+}
+
+.reveal .slide-background-content[style*="slide-8.jpg"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #f8fafc 8%,
+    rgba(248, 250, 252, 0.98) 18%,
+    rgba(248, 250, 252, 0.88) 34%,
+    rgba(248, 250, 252, 0.68) 54%,
+    rgba(248, 250, 252, 0.18) 100%
+  );
+}
+
+.reveal .slide-background-content[style*="slide-8.jpg"] {
+  background-size: 120% auto !important;
+  background-position: 110px center !important;
+}
+
+.reveal .slides section.index-slide .index-kicker {
+  color: var(--subtitle);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.reveal .slides section.index-slide .index-ranking {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 230px;
+  box-sizing: border-box;
+  padding: 20px 28px 18px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: 0 18px 50px rgba(15, 23, 42, 0.1);
+}
+
+.reveal .slides section.index-slide .index-ranking::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  background: rgba(248, 250, 252, 0.68);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.reveal .slides section.index-slide .index-ranking > * {
+  position: relative;
+  z-index: 1;
+}
+
+.reveal .slides section.index-slide .index-ranking-header {
+  display: grid;
+  grid-template-columns: 58px 230px repeat(3, 125px) 140px;
+  align-items: baseline;
+  justify-content: start;
+  column-gap: 16px;
+  box-sizing: border-box;
+  padding-left: 78px;
+}
+
+.reveal .slides section.index-slide .index-ranking-header .index-kicker {
+  grid-column: 1 / span 2;
+}
+
+.reveal .slides section.index-slide .index-ranking-spacer {
+  grid-column: 1 / span 2;
+}
+
+.reveal .slides section.index-slide .index-column-heads {
+  display: contents;
+}
+
+.reveal .slides section.index-slide .index-column-head {
+  color: var(--subtitle);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.reveal .slides section.index-slide .index-column-head--client {
+  color: var(--family-client);
+}
+
+.reveal .slides section.index-slide .index-column-head--market {
+  color: var(--family-market);
+}
+
+.reveal .slides section.index-slide .index-column-head--culture {
+  color: var(--family-culture);
+}
+
+.reveal .slides section.index-slide .index-column-head--global {
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.reveal .slides section.index-slide .index-scale {
+  color: var(--subtitle);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.reveal .slides section.index-slide .index-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.reveal .slides section.index-slide .index-list-row {
+  display: grid;
+  grid-template-columns: 58px 230px repeat(3, 125px) 140px;
+  align-items: center;
+  min-height: 58px;
+  border-top: 1px solid var(--border);
+  justify-content: start;
+  column-gap: 16px;
+  box-sizing: border-box;
+  padding-left: 78px;
+}
+
+.reveal .slides section.index-slide .index-list-row--first {
+  margin: 0 -12px;
+  padding: 0 12px 0 90px;
+  border-top: 0;
+  border-radius: 11px;
+  background: #eff6ff;
+}
+
+.reveal .slides section.index-slide .index-rank {
+  color: var(--subtitle);
+  font-family: var(--num);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+.reveal .slides section.index-slide .index-list-row--first .index-rank {
+  color: var(--accent);
+}
+
+.reveal .slides section.index-slide .index-country {
+  min-width: 0;
+  color: var(--ink);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.reveal .slides section.index-slide .index-country small {
+  margin-left: 7px;
+  color: var(--subtitle);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.reveal .slides section.index-slide .index-list-row .index-cell {
+  font-family: var(--num);
+  font-size: 21px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.reveal .slides section.index-slide .index-cell--client {
+  color: var(--family-client);
+}
+
+.reveal .slides section.index-slide .index-cell--market {
+  color: var(--family-market);
+}
+
+.reveal .slides section.index-slide .index-cell--culture {
+  color: var(--family-culture);
+}
+
+.reveal .slides section.index-slide .index-list-row .index-cell--global {
+  color: var(--accent);
+  font-size: 32px;
+}
+
+/* The photo carries the right side of the conclusion. Keep the table compact
+   on the left so the rider and flag remain visible. */
+.reveal .slides section.index-slide .index-ranking {
+  right: 400px;
+  padding: 20px 20px 18px;
+}
+
+.reveal .slides section.index-slide .index-ranking-header,
+.reveal .slides section.index-slide .index-list-row {
+  grid-template-columns: 50px 220px repeat(3, 84px) 130px;
+  justify-content: start;
+  column-gap: 12px;
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+.reveal .slides section.index-slide .index-list-row--first {
+  padding: 0 12px 0 32px;
+}
+
+/* ------------------------------------------------------------------ */
+/* appendix A1 (top 3 by family)                                      */
+/* ------------------------------------------------------------------ */
+
+.reveal .slides section.appendix-family-slide {
+  height: 100%;
+  background: var(--bg);
+}
+
+.reveal .slides section.appendix-family-slide .appendix-kicker {
+  color: var(--accent);
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.reveal .slides section.appendix-family-slide h2 {
+  width: 720px;
+  margin: 12px 0 0;
+  color: var(--ink);
+  font-size: 48px;
+}
+
+.reveal .slides section.appendix-family-slide .family-rankings {
+  position: absolute;
+  top: 244px;
+  left: 72px;
+  right: 72px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 22px 24px 18px;
+  border: 1px solid var(--border);
+  border-top: 6px solid var(--family-color);
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking--client {
+  --family-color: var(--family-client);
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking--market {
+  --family-color: var(--family-market);
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking--culture {
+  --family-color: var(--family-culture);
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking-header h3 {
+  margin: 0;
+  color: var(--family-color);
+  font-family: var(--num);
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking-header span {
+  color: var(--subtitle);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking ol {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  column-gap: 12px;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking li:last-child {
+  border-bottom: 0;
+}
+
+.reveal .slides section.appendix-family-slide .family-ranking li strong {
+  color: var(--family-color);
+  font-family: var(--num);
+  font-size: 24px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
