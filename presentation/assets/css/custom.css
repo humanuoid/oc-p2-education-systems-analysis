@@ -52,6 +52,10 @@
   --ink: #0f172a;           /* titles and body text on light (>14:1 on --bg) */
   --subtitle: #475569;      /* secondary text on light */
   --accent: #2563eb;        /* CTA / accent on light (Couleur 1) */
+  /* stable family coding, reused on slides 6 and 7 */
+  --family-client: #0e7490;
+  --family-market: #0f766e;
+  --family-culture: #c2410c;
   --on-accent: #ffffff;     /* text on the accent */
   --badge-bg: #ecfdf5;      /* badge / tag (Couleur 2), light */
   --badge-ink: #065f46;
@@ -71,6 +75,9 @@
   --ink: #f8fafc;
   --subtitle: #94a3b8;
   --accent: #3b82f6;
+  --family-client: #67e8f9;
+  --family-market: #2dd4bf;
+  --family-culture: #fb923c;
   --badge-bg: #064e3b;
   --badge-ink: #34d399;
   --title-weight: 500; /* Fraunces lighter on dark: user asked for less weight */

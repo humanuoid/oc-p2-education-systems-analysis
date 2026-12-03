@@ -296,8 +296,18 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
   font-family: var(--num);
   font-size: 28px;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--family-color, var(--accent));
   line-height: 1.1;
+}
+
+.reveal .slides section.families-slide .family-client {
+  --family-color: var(--family-client);
+}
+.reveal .slides section.families-slide .family-market {
+  --family-color: var(--family-market);
+}
+.reveal .slides section.families-slide .family-culture {
+  --family-color: var(--family-culture);
 }
 
 .reveal .slides section.families-slide .fam6-purpose {
@@ -567,4 +577,133 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
   font-size: 16px;
   font-weight: 500;
   fill: var(--subtitle);
+}
+
+/* ------------------------------------------------------------------ */
+/* slide 7 (score des pays : 3 familles de même poids)                */
+/* ------------------------------------------------------------------ */
+
+/* The balance photo is the visual metaphor on the right. The source stays
+   untouched; the directional overlay and crop are CSS-only. */
+.reveal .slides section.score-slide {
+  height: 100%;
+}
+
+.reveal .slides section.score-slide h2 {
+  color: var(--ink);
+  font-size: 48px;
+  margin: -8px 0 0;
+}
+
+.reveal .slides section.score-slide .family-client {
+  --family-color: var(--family-client);
+}
+.reveal .slides section.score-slide .family-market {
+  --family-color: var(--family-market);
+}
+.reveal .slides section.score-slide .family-culture {
+  --family-color: var(--family-culture);
+}
+
+.reveal .slide-background-content[style*="slide-7.jpg"] {
+  background-size: auto 100% !important;
+  background-position: right -170px center !important;
+}
+
+.reveal .slide-background-content[style*="slide-7.jpg"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #f8fafc 42%,
+    rgba(248, 250, 252, 0.94) 50%,
+    rgba(248, 250, 252, 0.58) 61%,
+    rgba(248, 250, 252, 0.16) 72%,
+    rgba(248, 250, 252, 0) 83%
+  );
+}
+
+.reveal .slides section.score-slide .score-equation {
+  position: absolute;
+  left: 72px;
+  width: 660px;
+  top: 280px;
+  display: grid;
+  grid-template-columns: 145px 24px 145px 24px 145px 24px 153px;
+  align-items: start;
+}
+
+.reveal .slides section.score-slide .equation-item,
+.reveal .slides section.score-slide .equation-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--family-color);
+  text-align: center;
+}
+
+.reveal .slides section.score-slide .equation-item strong,
+.reveal .slides section.score-slide .equation-result strong {
+  color: var(--family-color);
+  font-family: var(--num);
+  font-size: 54px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+}
+
+.reveal .slides section.score-slide .equation-item span,
+.reveal .slides section.score-slide .equation-result span {
+  color: var(--family-color);
+  font-family: var(--num);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.reveal .slides section.score-slide .equation-op {
+  flex: 0 0 30px;
+  color: var(--ink);
+  font-family: var(--num);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 0.9;
+  text-align: center;
+  padding-top: 12px;
+}
+
+.reveal .slides section.score-slide .equation-result {
+  margin-left: 2px;
+}
+
+.reveal .slides section.score-slide .equation-result strong {
+  color: var(--accent);
+}
+
+.reveal .slides section.score-slide .equation-result span {
+  color: var(--ink);
+  font-size: 19px;
+}
+
+.reveal .slides section.score-slide .score-hook {
+  position: absolute;
+  left: 72px;
+  bottom: 82px;
+  margin: 0;
+  color: var(--accent);
+  font-family: var(--num);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.reveal .slides section.score-slide .score-hook strong {
+  color: var(--ink);
+  font-weight: 600;
 }

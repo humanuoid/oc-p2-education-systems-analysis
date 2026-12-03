@@ -207,17 +207,17 @@
                data-background-color="#0b1120">
         <h2>Les <span class="em">9</span> indicateurs<br>en trois familles</h2>
         <div class="fam6-cols">
-          <div class="fam6-col">
+          <div class="fam6-col family-client">
             <div class="fam6-label">Capacité client</div>
             <p class="fam6-purpose">Accès à Internet et pouvoir d'achat.</p>
             <p class="fam6-indicators">Utilisateurs d'Internet et PIB par habitant.</p>
           </div>
-          <div class="fam6-col">
+          <div class="fam6-col family-market">
             <div class="fam6-label">Taille du marché</div>
             <p class="fam6-purpose">Volume des publics scolaires potentiels.</p>
             <p class="fam6-indicators">Populations d'âge du secondaire supérieur et du supérieur.</p>
           </div>
-          <div class="fam6-col fam6-col--wide">
+          <div class="fam6-col fam6-col--wide family-culture">
             <div class="fam6-label">Culture éducative</div>
             <p class="fam6-purpose">Maturité et moyens du système éducatif.</p>
             <p class="fam6-indicators">Scolarisation, années d'études, encadrement enseignant et dépenses publiques.</p>
@@ -231,6 +231,40 @@
             <li>La culture éducative rassemble les taux de scolarisation, les années d'études projetées, le nombre d'élèves par enseignant et les dépenses publiques d'éducation.</li>
           </ul>
           <p>Le notebook 04 donne à chaque famille le même poids dans le score final, malgré un nombre différent d'indicateurs.</p>
+        </aside>
+      </section>
+
+      <!-- 7 · trois familles, un poids égal : balance visuelle pour les 3
+           familles. L'image source n'est jamais modifiée, seulement cadrée
+           par CSS. La composition typographique reste dans la zone claire. -->
+      <section class="score-slide"
+               data-background-image="assets/img/slide-7.jpg"
+               data-background-size="cover"
+               data-background-position="center center"
+               data-background-color="#f8fafc">
+        <h2>Trois familles,<br>un <span class="em">poids égal.</span></h2>
+        <div class="score-equation" aria-label="Deux Client plus deux Marché plus cinq Culture égal trois poids égaux">
+          <span class="equation-item family-client"><strong>2</strong><span>Capacité client</span></span>
+          <span class="equation-op">+</span>
+          <span class="equation-item family-market"><strong>2</strong><span>Taille du marché</span></span>
+          <span class="equation-op">+</span>
+          <span class="equation-item family-culture"><strong>5</strong><span>Culture éducative</span></span>
+          <span class="equation-op">=</span>
+          <span class="equation-result"><strong>3</strong><span>poids égaux</span></span>
+        </div>
+        <p class="score-hook">
+          <span>Une famille plus riche en indicateurs</span><br>
+          <strong>ne pèse pas plus dans la balance.</strong>
+        </p>
+        <aside class="notes">
+          <p>Choix du poids égal par famille : sans ce choix, la culture éducative (5 indicateurs) pèserait 5/9 du score contre 2/9 pour chacune des deux autres. Elle dominerait.</p>
+          <p>Mécanisme de calcul :</p>
+          <ol>
+            <li>Pour chaque indicateur, on classe les pays du meilleur au moins bon : rang 1 = meilleure valeur.</li>
+            <li>Moyenne des rangs dans chaque famille.</li>
+            <li>Score du pays = moyenne des 3 moyennes de famille.</li>
+          </ol>
+          <p>Seuls les 134 pays renseignés sur les 9 indicateurs sont classés (sur les 214 du tableau réduit). Le classement est présenté sur la prochaine slide.</p>
         </aside>
       </section>
 
