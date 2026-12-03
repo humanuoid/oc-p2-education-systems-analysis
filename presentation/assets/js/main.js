@@ -15,8 +15,7 @@ Reveal.initialize({
   center: false,
   width: 1280,
   height: 720,
-  margin: 0,
-  plugins: [RevealNotes]
+  margin: 0
 });
 
 // blurred backdrop: on each slide change, mirror the slide's background image
