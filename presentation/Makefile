@@ -1,5 +1,5 @@
 # Deck reveal.js : `make` sert le deck en local avec live reload.
-.PHONY: all start build clean
+.PHONY: all start build pdf shots clean
 
 all: start
 
@@ -8,6 +8,14 @@ start: node_modules
 
 build: node_modules
 	npm run build
+
+# livrable PDF : pages de 1280x720 px (16:9), regle SPECS.md §1
+pdf: node_modules
+	npm run pdf
+
+# rendus d'inspection : exactement 1280x720 (16:9), regle SPECS.md §1
+shots: node_modules
+	npm run shots
 
 clean:
 	rm -rf dist

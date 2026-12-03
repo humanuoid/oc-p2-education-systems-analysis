@@ -49,23 +49,36 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* slide 3 (perturbation : balai sur parquet sombre, slide-3.jpg en    */
-/* fond auto 160% + left 55%) : titre en haut, deux cartes verre en    */
-/* bas à gauche, le balai vit à droite de la photo ; slide sombre      */
-/* (class dark)                                                        */
+/* slide 4 (waterfall 3665→14, loupe photo) + slide 5 (arc diagram   */
+/* 14→9, corrélation). Both updated 03/12/2026.                       */
 /* ------------------------------------------------------------------ */
 
-/* mandatory directional overlay (rule 02/12/2026, dark slide): gradient from
-   the TEXT side, here the left edge where the title and the cards live —
-   opacity kept light (02/12/2026) so the photo breathes */
-.reveal .slide-background-content[style*="slide-3.jpg"]::after {
+/* mandatory directional overlay (rule 02/12/2026, LIGHT slide): gradient from
+   the TEXT side, the LEFT edge where title, grid and labels live. Very long
+   eased fade (34 % -> 82 %) instead of a hard step, so the photo melts into
+   the background (user, 02/12/2026); the magnifier stays readable on the
+   right, only its outer rim catches the tail of the fade */
+.reveal .slide-background-content[style*="slide-4.jpg"]::after {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(90deg, rgba(11, 17, 32, 0.65) 40%, rgba(11, 17, 32, 0.45) 65%, rgba(11, 17, 32, 0) 100%);
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #f8fafc 34%,
+    rgba(248, 250, 252, 0.97) 41%,
+    rgba(248, 250, 252, 0.9) 47%,
+    rgba(248, 250, 252, 0.79) 52%,
+    rgba(248, 250, 252, 0.63) 57%,
+    rgba(248, 250, 252, 0.45) 62%,
+    rgba(248, 250, 252, 0.28) 67%,
+    rgba(248, 250, 252, 0.14) 72%,
+    rgba(248, 250, 252, 0.05) 77%,
+    rgba(248, 250, 252, 0) 82%
+  );
 }
 
 /* full height so the title stays on top: reveal (center: true) centers each
@@ -77,48 +90,234 @@
   height: 100%;
 }
 
-/* title and subtitle take the adaptive text tokens (dark scope: #f8fafc
-   title, #94a3b8 subtitle) */
+/* title back top left (user, 02/12/2026 au soir), adaptive text tokens
+   (light scope: #0f172a) */
 .reveal .slides section.topics-slide h2 {
   color: var(--ink);
 }
 
-/* subtitle = the slide's second title (user, 02/12/2026): bigger than a
-   description, below the 44px title, in the palette's subtitle colour */
+/* subtitle = the slide's second title, set INSIDE the magnifier's glass
+   (user, 02/12/2026): centred on the lens, three short lines that fit the
+   circle. Dark palette + shadow to lift off the glass. Fraunces.
+   Right 5% (64px) with a 334px box puts the box's centre 231px from the
+   right edge, exactly the 1280x720 lens centre; lock exact at 16:9, the
+   photo layer itself being window-sized (like the other photo slides) */
 .reveal .slides section.topics-slide .subtitle {
-  color: var(--subtitle);
+  position: absolute;
+  right: 5%;
+  top: 308px;
+  width: 334px;
+  margin: 0;
+  text-align: center;
+  color: #f8fafc;
+  font-family: var(--num);
   font-size: 28px;
   font-weight: 600;
   line-height: 1.3;
-  margin: 0;
+  text-shadow: 0 1px 16px rgba(11, 17, 32, 0.7), 0 0 3px rgba(11, 17, 32, 0.5);
 }
 
-/* only the 983 (the slide's key figure) is put forward: it also carries the
-   .num class — its size follows the .em bump (02/12/2026) */
+/* the .em numbers sit on the dark photo too: dark-scope accent (Couleur 1
+   sombre), the claire accent #2563eb would sink into it */
 
-/* chart area: the two glass cards grouped LEFT, sitting on the footer (their
-   bottom border is dropped so they grow out of the bottom bar); the broom
-   lives on the right side of the photo, background shifted in index.html */
-.reveal .slides section.topics-slide .chart-bottom {
+/* the shadow lifts the subtitle off the glass on the live deck, but Chrome's
+   print pipeline paints a text-shadow as a solid dark BOX in the PDF (page 4,
+   checked 02/12/2026): dropped in print, the dark glass carries the contrast
+   (16:9 rule, SPECS.md §1) */
+html.reveal-print .reveal .slides section.topics-slide .subtitle {
+  text-shadow: none;
+}
+.reveal .slides section.topics-slide .subtitle .em {
+  color: #3b82f6;
+}
+
+/* the 3665 and the 9 (the slide's key figures) carry the .em class in the
+   subtitle: accent, Fraunces and the .em size bump (02/12/2026) */
+
+/* waterfall chart container: left 72, 57.5% of slide width, top 160 (title +
+   subtitle), bottom 58 (bottom bar). The SVG fills the box. */
+.reveal .slides section.topics-slide .chart-waterfall {
   position: absolute;
   left: 72px;
-  right: 72px;
+  width: 57.5%;
+  top: 160px;
   bottom: 58px;
-  top: 190px;
 }
-.reveal .slides section.topics-slide .chart-bottom svg {
+.reveal .slides section.topics-slide .chart-waterfall svg {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-/* illustration chosen by the user, pinned in the free bottom-left corner */
-.reveal .slides section.topics-slide .slide-illu {
+/* shared chart text styles (waterfall + arc diagram) */
+.reveal .chart-legend-num {
+  font-family: var(--num);
+  font-size: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+}
+.reveal .chart-legend-num.accent { fill: var(--accent); }
+.reveal .chart-legend-label {
+  font-family: var(--num);
+  font-size: 18px;
+  font-weight: 500;
+  fill: var(--subtitle);
+}
+
+/* ------------------------------------------------------------------ */
+/* slide 5 (grille écarté / retenu 14→9, bisons photo)               */
+/* ------------------------------------------------------------------ */
+
+/* mandatory directional overlay (rule 02/12/2026, LIGHT slide): gradient from
+   the TEXT side, the LEFT edge. The grid occupies ~55%, the photo breathes on
+   the right; the solid zone is wider than slide 4 to cover the full grid area */
+/* override reveal's cover: scale to full width so the vertical axis is
+   controllable; with 100% width, rendered height = 3422/5133*100% = 66.7% of
+   slide height => no overflow, entire photo visible. Position: center 65%
+   brings the head-clash zone (at ~65% of photo height) to the center of the
+   right half of the slide. */
+/* Keep the photo at full height and shift it right beyond the slide edge:
+   this moves the head-clash zone out of the text area without creating a
+   visible horizontal seam at the top. */
+.reveal .slide-background-content[style*="slide-5.jpg"] {
+  background-size: auto 100% !important;
+  background-position: right -280px bottom !important;
+}
+
+.reveal .slide-background-content[style*="slide-5.jpg"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #f8fafc 0%,
+    #f8fafc 48%,
+    rgba(248, 250, 252, 0.92) 56%,
+    rgba(248, 250, 252, 0.7)  63%,
+    rgba(248, 250, 252, 0.4)  72%,
+    rgba(248, 250, 252, 0)    82%
+  );
+}
+
+.reveal .slides section.corr-slide {
+  height: 100%;
+}
+.reveal .slides section.corr-slide h2 {
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+/* pairs container: 5 rows écarté ↔ retenu, occupies left ~56% of slide */
+.reveal .slides section.corr-slide .corr-pairs {
   position: absolute;
   left: 72px;
+  top: 184px;
   bottom: 58px;
-  max-width: 300px;
-  max-height: 320px;
+  width: 52%;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* header row: badge écartés | spacer | badge retenus */
+.reveal .slides section.corr-slide .corr-pairs-header {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 2px;
+}
+.reveal .slides section.corr-slide .corr-pairs-mid {
+  flex: 1;
+}
+
+/* badges */
+.reveal .slides section.corr-slide .corr-badge {
+  display: inline-block;
+  font-family: "Google Sans", Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border-radius: 8px;
+  padding: 4px 12px;
+}
+.reveal .slides section.corr-slide .corr-badge--dropped {
+  background: rgba(239, 68, 68, 0.12);
+  color: rgb(220, 38, 38);
+}
+.reveal .slides section.corr-slide .corr-badge--kept {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+/* one pair row: pill-dropped | link text | pill-kept */
+.reveal .slides section.corr-slide .corr-pair-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 0 0 70px;
+}
+
+/* pills */
+.reveal .slides section.corr-slide .corr-pill {
+  flex: 1;
+  border-radius: 10px;
+  padding: 6px 12px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.reveal .slides section.corr-slide .corr-pill--dropped {
+  background: rgba(239, 68, 68, 0.07);
+  border: 1.5px solid rgba(239, 68, 68, 0.26);
+}
+.reveal .slides section.corr-slide .corr-pill--kept {
+  background: rgba(37, 99, 235, 0.07);
+  border: 1.5px solid rgba(37, 99, 235, 0.22);
+}
+.reveal .slides section.corr-slide .corr-pill-name {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: normal;
+}
+.reveal .slides section.corr-slide .corr-pill--dropped .corr-pill-name {
+  color: rgb(185, 28, 28);
+}
+.reveal .slides section.corr-slide .corr-pill--kept .corr-pill-name {
+  color: #1d4ed8;
+}
+.reveal .slides section.corr-slide .corr-pill-sub {
+  display: block;
+  font-size: 11px;
+  color: var(--subtitle);
+  margin-top: 2px;
+  line-height: 1.2;
+}
+
+/* link text between pills */
+.reveal .slides section.corr-slide .corr-pair-link {
+  flex-shrink: 0;
+  width: 110px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--subtitle);
+  line-height: 1.3;
+  padding: 0 6px;
+}
+.reveal .slides section.corr-slide .corr-pair-link span,
+.reveal .slides section.corr-slide .corr-pair-link strong {
+  display: block;
+}
+.reveal .slides section.corr-slide .corr-pair-link strong {
+  color: var(--ink);
+  font-family: var(--num);
+  font-size: 20px;
+  line-height: 1.05;
 }
 
 /* ------------------------------------------------------------------ */
@@ -182,4 +381,82 @@
   line-height: 1;
   color: var(--accent);
   margin: 0 0 28px 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* slide 3 (nouvelle, 02/12/2026 : la fenêtre temporelle) : photo      */
+/* claire (Macintosh Plus sur fond blanc, slide-3.jpg), slide claire   */
+/* (pas de classe dark) : titre en haut à gauche, timeline D3 au       */
+/* centre, phrase poids en bas à droite, le Mac vit au centre-bas      */
+/* ------------------------------------------------------------------ */
+
+/* pas d'overlay ici (exception à la règle du 02/12/2026, documentée dans
+   SPECS.md §2) : la photo est déjà blanche, un dégradé clair serait
+   invisible sur le mur et voilerait le Mac posé au centre ; le contraste
+   des textes sombres est garanti par la photo elle-même */
+
+/* full height like the other chart slides: reveal (center: true) centers
+   each section by its own height, a collapsed section would land mid-slide.
+   No position override: reveal.css positions the section absolute, which is
+   the containing block for the absolutely-positioned chart and hook below.
+   Padding comes from the general rule (48px 72px) in custom.css */
+.reveal .slides section.years-slide {
+  height: 100%;
+}
+
+/* title takes the adaptive text tokens (light scope: #0f172a) — bigger than
+   the 42px content titles (user, 02/12/2026): this slide's statement */
+.reveal .slides section.years-slide h2 {
+  color: var(--ink);
+  font-size: 56px;
+}
+
+/* timeline container: above the Mac (its head starts around y=413 in a
+   720 slide), so the container stops at 250 from the bottom and the SVG
+   content (zone labels, axis, year marks) stays clear of the computer */
+.reveal .slides section.years-slide .chart-years {
+  position: absolute;
+  left: 72px;
+  right: 72px;
+  top: 190px;
+  bottom: 250px;
+}
+.reveal .slides section.years-slide .chart-years svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* the one-line takeaway (the weighting, in plain words): title font (user,
+   02/12/2026), "Le présent pèse plus" carries the .em (accent + 1.15x).
+   Bottom RIGHT (user, 02/12/2026) over two lines, right-aligned: the Mac
+   occupies the bottom center, the phrase lives right of it, under the
+   projections arrow it closes the read */
+.reveal .slides section.years-slide .hook {
+  position: absolute;
+  right: 72px;
+  bottom: 100px;
+  margin: 0;
+  text-align: right;
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* SVG text: years in Fraunces 600 (>= 20px rule), small notes in Manrope
+   below — sized for a 720p slide */
+.reveal .chart-year {
+  font-family: var(--num);
+  font-weight: 600;
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+  fill: var(--ink);
+}
+.reveal .chart-year-note {
+  font-size: 16px;
+  font-weight: 500;
+  fill: var(--subtitle);
 }

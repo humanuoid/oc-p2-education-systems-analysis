@@ -9,20 +9,27 @@
   <link rel="stylesheet" href="assets/css/slides.css">
 </head>
 <body>
+  <!-- blurred backdrop: covers the letterbox bands (top/bottom) when the
+       window is not exactly 16:9; mirrors the current slide's background
+       image, heavily blurred and darkened, so the bands feel part of the
+       composition instead of showing raw white. Updated by main.js on
+       every slide change. -->
+  <div id="backdrop" aria-hidden="true"></div>
   <div class="reveal">
     <div class="slides">
 
       <!-- 1 · titre sur photo (assets/img/slide-1.jpg, nommage par slide) : globe sur fond
       sombre, slide sombre (class dark), titre en blanc #F8FAFC sur 4 lignes.
-      Recadrage en CSS uniquement (jamais modifiée) : "auto 100%" + ancrée à
-      droite + fond de secours #0b1120 -> le globe reste ENTIER (l'image 3:2 est
-      plus haute que la slide 16:9) et la bande restante à gauche est remplie de
-      la couleur de fond de la photo (noir, jonction invisible), la slide est
-      entièrement couverte ; dégradé sombre depuis la gauche (règle overlay,
-      slides.css) accueille le titre -->
+      Recadrage en CSS uniquement (jamais modifiée) : "cover" + ancrée à
+      droite -> l'image remplit TOUTE la slide à toute fenêtre 16:9, le
+      globe (l'Afrique) reste le sujet, la courbe extrême du globe peut
+      déborder hors cadre ; fond de secours #0b1120 ; dégradé sombre depuis la
+      gauche (règle overlay, slides.css) accueille le titre -->
+      <!-- calques photo ancrés au canevas 1280x720 de la slide (custom.css,
+      règle 16:9) : même composition au navigateur qu'au PDF, cf. SPECS.md §1 -->
       <section class="title-slide dark"
                data-background-image="assets/img/slide-1.jpg"
-               data-background-size="auto 100%"
+               data-background-size="cover"
                data-background-position="right center"
                data-background-color="#0b1120">
         <div class="title-text">
@@ -33,9 +40,9 @@
       <!-- 2 · situation : illustration choisie par l'utilisateur (feuille de
            chiffres CSV, crédit dans CREDITS.md). Fond en data-background-* :
            recadrage en CSS uniquement, l'image n'est jamais modifiée à la source.
-           cover + left bottom : en reveal.js 5.x la couche de fond fait la taille
-           de la FENETRE (pas de la slide 16:9), cover la remplit à toute forme
-           de fenêtre. Slide CLAIRE (02/12/2026, l'inversion CSS est retirée) :
+            cover + left bottom sur le calque ancré au canevas 1280x720 de la
+            slide (règle 16:9, custom.css + SPECS.md §1). Slide CLAIRE (02/12/2026,
+            l'inversion CSS est retirée) :
            dégradé clair #F8FAFC posé depuis le côté du texte (à droite, miroir
            270deg, règle overlay, slides.css), la photo reste telle quelle -->
       <section class="situation-slide"
@@ -48,37 +55,143 @@
         </div>
       </section>
 
-      <!-- 3 · perturbation : illustration choisie par l'utilisateur (balai sur
-           parquet sombre, Neal E. Johnson, crédit dans CREDITS.md). Fond en
-           data-background-* : recadrage en CSS uniquement (image jamais
-           modifiée, jamais déformée). auto 160% + left 55% : un zoom vertical
-           crée du jeu horizontal (à cover, l'image colle exactement à la
-           largeur en 16:9, impossible d'y décaler le balai) ; ancrée à gauche,
-           la photo pousse le balai vers la droite (tête vers 75-90% de la
-           slide), le bois sombre de gauche accueille les cartes ; couvre toute
-           forme de fenêtre jusqu'à ~2.4:1 de ratio. Contenu validé le
-           02/12/2026 (remplace la grille de 14 cartes prévue au storyboard du
-           01/12) : titre + sous-titre en blanc, deux cartes verre translucides
-           groupées à gauche (remplies par assets/js/charts.js, notebook 02
-           section 3.5 : 2682 indicateurs, 13 thèmes gardés sur 37, flèche −983
-           retirée) ; les thèmes gardés sont détaillés dans les notes (aside) -->
-      <section class="topics-slide dark"
+      <!-- 3 · fenêtre temporelle (insérée le 02/12/2026) : illustration choisie
+           par l'utilisateur (Macintosh Plus sur fond blanc, crédit dans
+           CREDITS.md). Photo claire -> slide claire (pas de classe dark).
+           Fond en data-background-* : recadrage en CSS uniquement, l'image
+           n'est jamais modifiée ; cover + center bottom (la photo 3:2 déborde
+           en hauteur, le Mac reste entier, ancré au sol, sur le calque ancré au
+           canevas 1280x720 de la slide). Pas d'overlay : la photo est déjà blanche, un
+           dégradé clair serait invisible sur le mur et voilerait le Mac au
+           centre (exception documentée dans SPECS.md §2). Le titre justifie
+           le point de départ (le marché des cours en ligne naît avec
+           internet) ; la timeline D3 (assets/js/charts.js, #chart-years)
+           dessine les mesures 2000-2015 (points de plus en plus gros : les
+           années récentes pèsent plus), le trou 2015-2020 (données trop
+           incomplètes, détaillé dans les notes de la slide suivante) et les
+           projections 2020+ ; la mécanique (moyenne pondérée) vit dans les
+           notes, jamais sur la slide -->
+      <section class="years-slide"
                data-background-image="assets/img/slide-3.jpg"
-               data-background-size="auto 160%"
-               data-background-position="left 55%">
-        <h2>Un premier coup de balai s'imposait...</h2>
-        <p class="subtitle"><span class="em">13 thèmes</span> décrivent notre marché<br>et seulement <span class="em"><span class="num">983</span> indicateurs de moins...</span></p>
-        <div class="chart-bottom" id="chart-topics"></div>
+               data-background-size="cover"
+               data-background-position="center bottom">
+        <h2>Notre marché naît<br>avec <span class="em">internet</span></h2>
+        <div class="chart-years" id="chart-years"></div>
+        <p class="hook"><span class="em">Le présent pèse plus</span><br>que le passé.</p>
         <aside class="notes">
-          <p>Parmi les 3665 indicateurs, on garde 13 thèmes sur 37 : 2682 indicateurs.</p>
-          <p>Ceux qui décrivent un marché pour des cours en ligne, du lycée à l'université :</p>
+          <p>academy vend des cours en ligne : avant l'avènement d'internet en 2000, pas de marché, donc nos données commencent en 2000.</p>
+          <p>Nous mesurons 2000-2015 ; au-delà, les données sont trop incomplètes (détails dans les notes de la slide suivante, le grand tri). Pour le futur, EdStats fournit des projections à partir de 2020.</p>
+          <p>Pour le score final, chaque année ne pèse pas pareil : moyenne pondérée — les années récentes comptent plus, comme un bulletin où les dernières notes comptent plus que celles de sixième.</p>
+        </aside>
+      </section>
+
+      <!-- 4 · perturbation : loupe sur fond sombre (slide-4.jpg, même photo
+           qu'avant). Cascade (waterfall) D3 : 3665 → −983 → −2020 → −648 → 14.
+           Tous les chiffres viennent du notebook 02 (sections 3.5, 4.5, 6.7).
+           Le sous-titre est posé DANS la lentille (position fixe 5 % right,
+           top 308px). Dégradé clair depuis la gauche (règle overlay, slides.css).
+           Sous-titre mis à jour : on arrive à 14 ici, les 9 arrivent slide 5. -->
+      <section class="topics-slide"
+               data-background-image="assets/img/slide-4.jpg"
+               data-background-size="auto 100%"
+               data-background-position="left center">
+        <h2>Comment on arrive<br>à <span class="em">14</span> indicateurs</h2>
+        <p class="subtitle">Parmi les <span class="em">3665</span>,<br><span class="em">14</span> passent<br>les filtres.</p>
+        <div class="chart-waterfall" id="chart-waterfall"></div>
+        <aside class="notes">
+          <p>Le tri complet, du brut aux 14 retenus, en trois passes. Tous les chiffres viennent du notebook 02.</p>
           <ul>
-            <li>niveau des élèves : acquis scolaires (1046), niveau d'éducation (733), alphabétisation (32) ;</li>
-            <li>lycée et université : enseignement secondaire (256), supérieur (158), enseignants (137) ;</li>
-            <li>population : 213 ;</li>
-            <li>moyens du pays : dépenses d'éducation (93), parité de pouvoir d'achat (6), comptes nationaux (6), infrastructure : communications (2).</li>
+            <li>départ : 3665 indicateurs bruts EdStats (EdStatsSeries.csv, section 3.5) ;</li>
+            <li>première passe : 13 thèmes sur 37 décrivent un marché pour des cours en ligne ; 2682 gardés, 983 écartés (les 215 SABER et les thèmes hors éducation : santé, emploi, protection sociale) ;</li>
+            <li>deuxième passe : seuil Q3 de complétude (22,5 % d'années renseignées) ; 662 gardés, 2020 écartés car trop peu renseignés ;</li>
+            <li>troisième passe : la pertinence métier choisit la dimension (internet, population d'âge, taux de scolarisation, projections, richesse) et la complétude départage dans chaque groupe ; 14 gardés, 648 écartés.</li>
           </ul>
-          <p>Écartés : les 215 indicateurs SABER (notes de 1 à 4 sur le cadre politique, sans nombre d'élèves ni pouvoir d'achat) et les thèmes hors éducation (santé, emploi, protection sociale).</p>
+          <p>Les 13 thèmes gardés : acquis scolaires (1046), niveau d'éducation (733), alphabétisation (32), enseignement secondaire (256), supérieur (158), enseignants (137), population (213), dépenses d'éducation (93), parité de pouvoir d'achat (6), comptes nationaux (6), infrastructure : communications (2).</p>
+        </aside>
+      </section>
+
+      <!-- 5 · paires écarté / retenu : 14 → 9, les 5 indicateurs redondants
+           écartés. Photo bisons (slide-5.jpg, two bison head-butting — métaphore
+           de la redondance). Paires face à face : écarté (rouge) ↔ retenu (bleu),
+           texte de liaison "mesurent la même chose à XX %". Cadrage right bottom
+           pour amener les têtes des bisons visibles à droite de la grille.
+           Données : notebook 03 sections 3 (Pearson + Spearman) et 4 (décisions). -->
+      <section class="corr-slide"
+               data-background-image="assets/img/slide-5.jpg"
+               data-background-size="cover"
+               data-background-position="center center"
+               data-background-color="#f8fafc">
+        <h2>Pourquoi <span class="em">5</span> indicateurs<br>sont écartés</h2>
+        <div class="corr-pairs">
+          <div class="corr-pairs-header">
+            <span class="corr-badge corr-badge--dropped">✕ Écarté</span>
+            <span class="corr-pairs-mid"></span>
+            <span class="corr-badge corr-badge--kept">✓ Retenu</span>
+          </div>
+          <div class="corr-pair-row">
+            <div class="corr-pill corr-pill--dropped">
+              <span class="corr-pill-name">Élèves inscrits dans le secondaire</span>
+              <span class="corr-pill-sub">Ne mesure que les inscrits, pas tout le marché potentiel</span>
+            </div>
+            <div class="corr-pair-link"><span>corrélation</span><strong>99 %</strong></div>
+            <div class="corr-pill corr-pill--kept">
+              <span class="corr-pill-name">Population d'âge officiel du lycée</span>
+              <span class="corr-pill-sub">Inclut aussi les jeunes non scolarisés, donc le marché total</span>
+            </div>
+          </div>
+          <div class="corr-pair-row">
+            <div class="corr-pill corr-pill--dropped">
+              <span class="corr-pill-name">Étudiants inscrits dans le supérieur</span>
+              <span class="corr-pill-sub">Ne mesure que les inscrits, pas tout le marché potentiel</span>
+            </div>
+            <div class="corr-pair-link"><span>corrélation</span><strong>91 %</strong></div>
+            <div class="corr-pill corr-pill--kept">
+              <span class="corr-pill-name">Population d'âge officiel du supérieur</span>
+              <span class="corr-pill-sub">Inclut aussi les jeunes non scolarisés, donc le marché total</span>
+            </div>
+          </div>
+          <div class="corr-pair-row">
+            <div class="corr-pill corr-pill--dropped">
+              <span class="corr-pill-name">Nombre moyen d'années d'études projeté, de 0 à 19 ans</span>
+              <span class="corr-pill-sub">Mélange les âges qui ne sont pas ceux du lycée</span>
+            </div>
+            <div class="corr-pair-link"><span>corrélation</span><strong>95 %</strong></div>
+            <div class="corr-pill corr-pill--kept">
+              <span class="corr-pill-name">Nombre moyen d'années d'études projeté, de 15 à 19 ans</span>
+              <span class="corr-pill-sub">Cible précisément l'âge du lycée : 15–19 ans</span>
+            </div>
+          </div>
+          <div class="corr-pair-row">
+            <div class="corr-pill corr-pill--dropped">
+              <span class="corr-pill-name">Nombre moyen d'années d'études projeté, à partir de 15 ans</span>
+              <span class="corr-pill-sub">Inclut des âges au-delà du lycée, moins pertinents ici</span>
+            </div>
+            <div class="corr-pair-link"><span>corrélation</span><strong>90 %</strong></div>
+            <div class="corr-pill corr-pill--kept">
+              <span class="corr-pill-name">Nombre moyen d'années d'études projeté, de 15 à 19 ans</span>
+              <span class="corr-pill-sub">Cible précisément l'âge du lycée : 15–19 ans</span>
+            </div>
+          </div>
+          <div class="corr-pair-row">
+            <div class="corr-pill corr-pill--dropped">
+              <span class="corr-pill-name">Taux brut de scolarisation, du primaire au supérieur</span>
+              <span class="corr-pill-sub">Mélange le primaire, le lycée et le supérieur</span>
+            </div>
+            <div class="corr-pair-link"><span>corrélation</span><strong>87 %</strong></div>
+            <div class="corr-pill corr-pill--kept">
+              <span class="corr-pill-name">Taux brut de scolarisation au secondaire et dans le supérieur</span>
+              <span class="corr-pill-sub">Isole les niveaux visés : lycée et supérieur</span>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          <p>Trois décisions d'écrêtage, notebook 03 section 4.</p>
+          <ul>
+            <li>SE.SEC.ENRL.GC et SE.TER.ENRL (effectifs scolarisés) : corrélés à &gt; 0,98 / 0,97 avec les populations d'âge (SP.*) — les effectifs mesurent les inscrits, les populations d'âge mesurent le marché total ; on garde les populations d'âge car academy peut toucher des non-scolarisés ;</li>
+            <li>PRJ.MYS.0T19.MF et PRJ.MYS.15UP.MF : corrélées à &gt; 0,88 avec PRJ.MYS.1519.MF (15-19 ans) — on garde les 15-19 ans, cœur de cible d'academy ;</li>
+            <li>SE.TOT.ENRR (taux total primaire-supérieur) : corrélé à &gt; 0,87 avec les taux par niveau (lycée et supérieur) — le taux total dilue l'information, on garde les deux taux ciblés.</li>
+          </ul>
+          <p>Résultat : 9 indicateurs faiblement corrélés entre eux (11 paires encore au-dessus de 0,70, toutes préservées par décision métier : IT.NET avec les taux de sco, PIB/hab. avec taux et projections, les deux populations d'âge entre elles). La heatmap complète est disponible pour les questions.</p>
         </aside>
       </section>
 

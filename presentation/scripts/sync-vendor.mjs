@@ -15,16 +15,15 @@ const copies = [
   // d3 for the inline SVG charts (assets/js/charts.js)
   ["d3/dist/d3.min.js", "assets/vendor/d3/d3.min.js"],
   // woff2 for the deck (web), soft serif + sans from @fontsource (02/12/2026:
-  // Fraunces for titles and key figures, Manrope for text and UI)
+  // Fraunces for titles and key figures, Roboto for text and UI)
   ["@fontsource/fraunces/files/fraunces-latin-400-normal.woff2", "assets/fonts/fraunces-400.woff2"],
   ["@fontsource/fraunces/files/fraunces-latin-500-normal.woff2", "assets/fonts/fraunces-500.woff2"],
   ["@fontsource/fraunces/files/fraunces-latin-600-normal.woff2", "assets/fonts/fraunces-600.woff2"],
   ["@fontsource/fraunces/files/fraunces-latin-700-normal.woff2", "assets/fonts/fraunces-700.woff2"],
-  ["@fontsource/manrope/files/manrope-latin-400-normal.woff2", "assets/fonts/manrope-400.woff2"],
-  ["@fontsource/manrope/files/manrope-latin-500-normal.woff2", "assets/fonts/manrope-500.woff2"],
-  ["@fontsource/manrope/files/manrope-latin-600-normal.woff2", "assets/fonts/manrope-600.woff2"],
-  ["@fontsource/manrope/files/manrope-latin-700-normal.woff2", "assets/fonts/manrope-700.woff2"],
-  ["@fontsource/manrope/files/manrope-latin-800-normal.woff2", "assets/fonts/manrope-800.woff2"],
+  ["@fontsource/google-sans/files/google-sans-latin-400-normal.woff2", "assets/fonts/google-sans-400.woff2"],
+  ["@fontsource/google-sans/files/google-sans-latin-500-normal.woff2", "assets/fonts/google-sans-500.woff2"],
+  ["@fontsource/google-sans/files/google-sans-latin-600-normal.woff2", "assets/fonts/google-sans-600.woff2"],
+  ["@fontsource/google-sans/files/google-sans-latin-700-normal.woff2", "assets/fonts/google-sans-700.woff2"],
 ];
 
 // start from a clean vendor and fonts dir so stale files never linger

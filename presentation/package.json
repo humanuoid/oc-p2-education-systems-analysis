@@ -9,11 +9,13 @@
     "prestart": "node scripts/sync-vendor.mjs",
     "prebuild": "node scripts/sync-vendor.mjs",
     "start": "node scripts/serve.mjs",
-    "build": "node scripts/build.mjs"
+    "build": "node scripts/build.mjs",
+    "pdf": "node scripts/pdf.mjs",
+    "shots": "node scripts/pdf.mjs shots"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.3.0",
-    "@fontsource/manrope": "^5.3.0",
+    "@fontsource/google-sans": "^5.3.0",
     "d3": "^7.9.0",
     "reveal.js": "5.2.1"
   }

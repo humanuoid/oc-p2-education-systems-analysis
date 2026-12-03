@@ -35,40 +35,34 @@
   font-style: normal;
   font-display: swap;
 }
-/* text and UI font: Manrope (decision 02/12/2026) — full weight range,
-   softened geometric curves that answer Fraunces without stealing the show */
+/* text and UI font: Google Sans (decision 02/12/2026, replaces Roboto) —
+   humanist-geometric sans, weights 400-700, answers Fraunces without stealing
+   the show */
 @font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-400.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("../fonts/google-sans-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-500.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("../fonts/google-sans-500.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-600.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("../fonts/google-sans-600.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-700.woff2") format("woff2");
+  font-family: "Google Sans";
+  src: url("../fonts/google-sans-700.woff2") format("woff2");
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Manrope";
-  src: url("../fonts/manrope-800.woff2") format("woff2");
-  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }
@@ -89,8 +83,8 @@
   --border: #e2e8f0;        /* hairlines on light */
   --title-weight: 600;      /* Fraunces on light slides */
   /* key figures: Fraunces 700 like the titles (decision 02/12/2026: Fraunces
-     for titles and key figures, Manrope for text, badges and metadata).
-     Fraunces never goes below 20px: small texts stay in Manrope */
+     for titles and key figures, Google Sans for text, badges and metadata).
+     Fraunces never goes below 20px: small texts stay in Google Sans */
   --num: "Fraunces", Georgia, serif;
 }
 /* dark slide scope: same roles, brighter values (02/12/2026) */
@@ -104,15 +98,42 @@
   --title-weight: 500; /* Fraunces lighter on dark: user asked for less weight */
 }
 
+/* blurred backdrop behind the reveal viewport: fills the letterbox bands
+   (top/bottom) when the window is not exactly 16:9. The backdrop mirrors the
+   current slide's background image, heavily blurred and darkened, so the
+   dead zones feel like a natural extension of the slide rather than raw white.
+   scale(1.08) prevents the white halo that blur() leaves at the element edges.
+   Updated live by main.js (Reveal ready + slidechanged).
+   html and body must be transparent so the backdrop shows through;
+   html gets the deep fallback colour for slides without a background image. */
+/* Ambient backdrop: same background image as the current slide, stretched to
+   fill the entire viewport. No filter on this layer — it is the raw image.
+   The glassmorphism effect (blurred frosted glass) lives on .reveal above it
+   via backdrop-filter, so the slide canvas itself looks like it sits on a
+   glossy surface made of its own image.
+   html/body transparent so the backdrop is what the user sees in the bands. */
+html { background: #0b1120; } /* fallback when no image is loaded yet */
+body { background: transparent !important; }
+
+#backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(24px);
+  transform: scale(1.05); /* absorbe le halo blanc aux bords du blur */
+}
+
 .reveal {
-  font-family: "Manrope", Arial, sans-serif;
-  background: #ffffff;
+  font-family: "Google Sans", Arial, sans-serif;
+  background: transparent;
   color: var(--ink);
-  /* typographic hierarchy (02/12/2026, Fraunces + Manrope): titles 42px
+  /* typographic hierarchy (02/12/2026, Fraunces + Google Sans): titles 42px
      (Fraunces 600 on dark / 700 on light, via --title-weight), descriptions
-     17px Manrope 400 line-height 1.55, CTA 15px Manrope 600, badges 12px
-     Manrope 700 uppercase, key figures Fraunces 700 24-32px tabular-nums.
-     Fraunces never below 20px: small texts stay in Manrope */
+     17px Google Sans 400 line-height 1.55, CTA 15px Google Sans 600, badges 12px
+     Google Sans 700 uppercase, key figures Fraunces 700 24-32px tabular-nums.
+     Fraunces never below 20px: small texts stay in Google Sans */
   font-size: 17px;
 }
 
@@ -120,6 +141,41 @@
   box-sizing: border-box;
   text-align: left;
   padding: 48px 72px;
+}
+
+/* background layers anchored to the SLIDE box, not to the window (rule
+   02/12/2026, applies to every slide): the deck is 1280x720 (16:9), any 16:9
+   window or PDF page must show the same composition. reveal.js sizes this
+   layer to the window, which shifted every photo and any text sitting on it
+   (slide 4's subtitle inside the magnifier) on a non-16:9 window. Registered
+   like the slides themselves (centre + --slide-scale), it letterboxes in a
+   non-16:9 window instead, and matches the PDF export exactly: reveal's
+   ?print-pdf view already lays each background INSIDE the 1280x720 page, so
+   the override is scoped out there */
+html:not(.print-pdf) .reveal .backgrounds .slide-background {
+  left: 50%;
+  top: 50%;
+  width: var(--slide-width, 1280px);
+  height: var(--slide-height, 720px);
+  transform: translate(-50%, -50%) scale(var(--slide-scale, 1));
+}
+
+/* the deck bar must sit at the bottom of EVERY PDF page, like on the live
+   deck: in reveal's print view the bar is one element for the whole
+   document, it would land under the last page only. A fixed element is
+   repeated on each printed page by Chrome's print pipeline (16:9 rule,
+   SPECS.md §1) */
+html.reveal-print .reveal .bottom-bar {
+  position: fixed;
+}
+
+/* reveal's print layout strips the section padding, the flow content
+   (titles, hero) would start at the very edge of the page; the charter is
+   48px 72px on every slide, restored in print so the PDF pages match the
+   live deck (16:9 rule, SPECS.md §1). Absolutely positioned children are
+   measured from the padding box, they never moved */
+html.reveal-print .reveal .slides section {
+  padding: 48px 72px !important;
 }
 
 .reveal h1,
@@ -181,7 +237,7 @@
 /* word emphasis ("mise en avant", standing rule 02/12/2026): the slide's
    accent colour AND the title font, always together, plus a size bump
    (1.15x the carrying text). Only on text >= 20px: small texts stay in
-   Manrope */
+   Google Sans */
 .reveal .em {
   color: var(--accent);
   font-family: var(--num);
@@ -224,7 +280,7 @@
 }
 
 /* badge / tag (Couleur 2): soft emerald fill, deep emerald ink */
-/* badge / tag (Couleur 2): Manrope 700, 12px uppercase (spec 02/12/2026) */
+/* badge / tag (Couleur 2): Google Sans 700, 12px uppercase (spec 02/12/2026) */
 .reveal .chip {
   display: inline-block;
   background: var(--badge-bg);

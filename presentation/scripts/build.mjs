@@ -12,7 +12,7 @@ const read = (p) => readFileSync(join(root, p));
 
 // vendor + woff2 fonts are npm-generated (scripts/sync-vendor.mjs, run by the
 // prebuild hook); fail with a clear message if they are missing
-for (const required of ["assets/vendor/reveal/reveal.js", "assets/fonts/inter-400.woff2"]) {
+for (const required of ["assets/vendor/reveal/reveal.js", "assets/fonts/google-sans-400.woff2"]) {
   if (!existsSync(join(root, required))) {
     console.error(`missing ${required} - run npm install first`);
     process.exit(1);
