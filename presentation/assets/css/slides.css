@@ -628,10 +628,10 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
 .reveal .slides section.score-slide .score-equation {
   position: absolute;
   left: 72px;
-  width: 660px;
+  width: 564px;
   top: 280px;
   display: grid;
-  grid-template-columns: 145px 24px 145px 24px 145px 24px 153px;
+  grid-template-columns: 120px 28px 120px 28px 120px 28px 120px;
   align-items: start;
 }
 
@@ -667,7 +667,7 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
 }
 
 .reveal .slides section.score-slide .equation-op {
-  flex: 0 0 30px;
+  flex: 0 0 28px;
   color: var(--ink);
   font-family: var(--num);
   font-size: 38px;
