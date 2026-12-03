@@ -208,6 +208,114 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
   margin-bottom: 20px;
 }
 
+/* ------------------------------------------------------------------ */
+/* slide 6 (three families, nine retained indicators, dark photo)      */
+/* ------------------------------------------------------------------ */
+
+/* mandatory directional overlay: darken only the text side. The right side
+   remains open so the family in the photograph can be read in full. */
+.reveal .slide-background-content[style*="slide-6.jpg"] {
+  background-size: auto 100% !important;
+  background-position: right -170px center !important;
+}
+
+.reveal .slide-background-content[style*="slide-6.jpg"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      #0b1120 0%,
+      #0b1120 22%,
+      rgba(11,17,32,0.98) 29%,
+      rgba(11,17,32,0.90) 38%,
+      rgba(11,17,32,0.75) 48%,
+      rgba(11,17,32,0.55) 58%,
+      rgba(11,17,32,0.35) 68%,
+      rgba(11,17,32,0.14) 78%,
+      rgba(11,17,32,0) 86%
+    ),
+    linear-gradient(to bottom, rgba(11,17,32,0.42) 0%, rgba(11,17,32,0) 30%),
+    linear-gradient(to top, rgba(11,17,32,0.55) 0%, rgba(11,17,32,0) 30%);
+}
+
+.reveal .slides section.families-slide {
+  height: 100%;
+}
+
+/* title: direct on the image, no card */
+.reveal .slides section.families-slide h2 {
+  color: var(--ink);
+  margin: -8px 0 24px 0;
+  padding: 0;
+  text-shadow: 0 2px 12px color-mix(in srgb, var(--bg) 85%, transparent);
+}
+
+.reveal .slides section.families-slide h2 .em {
+  color: var(--accent);
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--bg) 95%, transparent);
+}
+
+/* three short editorial summaries on the text side */
+.reveal .slides section.families-slide .fam6-cols {
+  position: absolute;
+  left: 72px;
+  width: 620px;
+  top: 204px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* no cards: only a little breathing room and a hairline between summaries */
+.reveal .slides section.families-slide .fam6-col {
+  padding: 0 0 16px;
+}
+.reveal .slides section.families-slide .fam6-col + .fam6-col {
+  padding-top: 14px;
+  position: relative;
+}
+.reveal .slides section.families-slide .fam6-col + .fam6-col::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--ink) 75%, transparent) 0%,
+    color-mix(in srgb, var(--ink) 38%, transparent) 42%,
+    transparent 100%
+  );
+}
+
+/* family label: accent colour on dark, Fraunces */
+.reveal .slides section.families-slide .fam6-label {
+  font-family: var(--num);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.reveal .slides section.families-slide .fam6-purpose {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 7px 0 4px;
+  text-shadow: 0 1px 6px color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+/* one concise sentence for the indicators in the family */
+.reveal .slides section.families-slide .fam6-indicators {
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 300; /* Inter Variable : vraie graisse légère */
+  line-height: 1.35;
+  margin: 0;
+}
 /* pairs container: 5 rows écarté ↔ retenu, occupies left ~56% of slide */
 .reveal .slides section.corr-slide .corr-pairs {
   position: absolute;
@@ -234,7 +342,7 @@ html.reveal-print .reveal .slides section.topics-slide .subtitle {
 /* badges */
 .reveal .slides section.corr-slide .corr-badge {
   display: inline-block;
-  font-family: "Google Sans", Arial, sans-serif;
+   font-family: "Inter", Arial, sans-serif;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;

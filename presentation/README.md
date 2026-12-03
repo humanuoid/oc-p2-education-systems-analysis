@@ -20,7 +20,7 @@ presentation/
     js/main.js          initialisation reveal.js
     js/charts.js        graphiques D3 en SVG inline (une fonction par slide à graphique)
     js/livereload.js    client live reload (injecté par serve.mjs uniquement)
-    fonts/              100 % généré depuis npm : woff2 (@fontsource/fraunces + @fontsource/google-sans)
+    fonts/              100 % généré depuis npm : woff2 (@fontsource/fraunces + @fontsource-variable/inter)
     vendor/reveal/      reveal.css, reveal.js, notes.js copiés depuis npm
     vendor/d3/          d3.min.js copié depuis npm
     img/                visuels (ex. slide-1.png, slide-2.png, nommage par slide)
@@ -30,7 +30,7 @@ presentation/
 Sont ignorés par git (`.gitignore`) et **régénérés par `npm install`** (postinstall,
 plus les hooks `prestart`/`prebuild`) : `node_modules/`, `assets/vendor/`,
 `assets/fonts/` (entièrement), `dist/`. Aucune font n'est commitée : les woff2
-viennent de `@fontsource/fraunces` et `@fontsource/google-sans`.
+viennent de `@fontsource/fraunces` et `@fontsource-variable/inter`.
 
 ## Graphiques
 

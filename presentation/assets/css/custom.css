@@ -35,34 +35,12 @@
   font-style: normal;
   font-display: swap;
 }
-/* text and UI font: Google Sans (decision 02/12/2026, replaces Roboto) —
-   humanist-geometric sans, weights 400-700, answers Fraunces without stealing
-   the show */
+/* text and UI font: Inter Variable — neutral screen sans, weights 100-900,
+   answers Fraunces without stealing the show */
 @font-face {
-  font-family: "Google Sans";
-  src: url("../fonts/google-sans-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans";
-  src: url("../fonts/google-sans-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans";
-  src: url("../fonts/google-sans-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Google Sans";
-  src: url("../fonts/google-sans-700.woff2") format("woff2");
-  font-weight: 700;
+  font-family: "Inter";
+  src: url("../fonts/inter-variable.woff2") format("woff2-variations");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -82,9 +60,9 @@
   --panel: #f1f5f9;         /* soft panel background on light */
   --border: #e2e8f0;        /* hairlines on light */
   --title-weight: 600;      /* Fraunces on light slides */
-  /* key figures: Fraunces 700 like the titles (decision 02/12/2026: Fraunces
-     for titles and key figures, Google Sans for text, badges and metadata).
-     Fraunces never goes below 20px: small texts stay in Google Sans */
+   /* key figures: Fraunces 700 like the titles (decision 02/12/2026: Fraunces
+      for titles and key figures, Inter for text, badges and metadata).
+      Fraunces never goes below 20px: small texts stay in Inter */
   --num: "Fraunces", Georgia, serif;
 }
 /* dark slide scope: same roles, brighter values (02/12/2026) */
@@ -126,14 +104,14 @@ body { background: transparent !important; }
 }
 
 .reveal {
-  font-family: "Google Sans", Arial, sans-serif;
+  font-family: "Inter", Arial, sans-serif;
   background: transparent;
   color: var(--ink);
-  /* typographic hierarchy (02/12/2026, Fraunces + Google Sans): titles 42px
-     (Fraunces 600 on dark / 700 on light, via --title-weight), descriptions
-     17px Google Sans 400 line-height 1.55, CTA 15px Google Sans 600, badges 12px
-     Google Sans 700 uppercase, key figures Fraunces 700 24-32px tabular-nums.
-     Fraunces never below 20px: small texts stay in Google Sans */
+   /* typographic hierarchy (02/12/2026, Fraunces + Inter): titles 42px
+      (Fraunces 600 on dark / 700 on light, via --title-weight), descriptions
+      17px Inter 400 line-height 1.55, CTA 15px Inter 600, badges 12px
+      Inter 700 uppercase, key figures Fraunces 700 24-32px tabular-nums.
+      Fraunces never below 20px: small texts stay in Inter */
   font-size: 17px;
 }
 
@@ -237,7 +215,7 @@ html.reveal-print .reveal .slides section {
 /* word emphasis ("mise en avant", standing rule 02/12/2026): the slide's
    accent colour AND the title font, always together, plus a size bump
    (1.15x the carrying text). Only on text >= 20px: small texts stay in
-   Google Sans */
+   Inter */
 .reveal .em {
   color: var(--accent);
   font-family: var(--num);
@@ -280,7 +258,7 @@ html.reveal-print .reveal .slides section {
 }
 
 /* badge / tag (Couleur 2): soft emerald fill, deep emerald ink */
-/* badge / tag (Couleur 2): Google Sans 700, 12px uppercase (spec 02/12/2026) */
+/* badge / tag (Couleur 2): Inter 700, 12px uppercase (spec 02/12/2026) */
 .reveal .chip {
   display: inline-block;
   background: var(--badge-bg);
