@@ -1,25 +1,40 @@
 # P2 — Analyse des données des systèmes éducatifs
 
-## Données
+Analyse exploratoire des données d'éducation de la Banque mondiale (EdStats), dans des notebooks Jupyter, pour repérer les pays à fort potentiel de clients et guider le choix des pays d'implantation d'academy.
 
-Les fichiers CSV EdStats ne sont **pas versionnés** dans ce dépôt (trop volumineux) : le dossier `data/` contient un `.gitignore` qui ignore les `*.csv` récursivement.
+## Démarrage
 
-### Téléchargement
-
-Pour obtenir les données brutes, lancez :
+Prérequis : `make` et [uv](https://docs.astral.sh/uv/) (gestionnaire de paquets Python) :
 
 ```bash
-make download
+curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-Cela télécharge l'archive ZIP EdStats et l'extrait dans `data/input/` (5 fichiers CSV).
+Puis, à la racine du projet :
 
-### Flux des données
+```bash
+uv sync        # crée le .venv depuis pyproject.toml + uv.lock
+make download  # télécharge et extrait les CSV EdStats dans data/input/
+make jupyter   # lance JupyterLab sur http://localhost:8888
+```
 
-```
-data/input/   → données brutes d'origine (EdStats), jamais modifiées
-data/output/  → CSV nettoyés, produits par la phase d'analyse
-```
+(`make stop` arrête JupyterLab.)
+
+## Notebooks
+
+À exécuter dans l'ordre numérique : `02` écrit les CSV de `data/output/`, `03` et `04` relisent ce qu'il a écrit.
+
+| Notebook | Rôle |
+| --- | --- |
+| `00_data_overview.ipynb` | Aperçu des données brutes |
+| `01_data_quality.ipynb` | Qualité des données |
+| `02_dataset_reduction.ipynb` | Réduction du dataset (jeu de données) : 3665 → 14 indicateurs, écrit `data/output/` |
+| `03_indicator_correlation.ipynb` | Suppression des indicateurs redondants (corrélés entre eux) |
+| `04_country_selection.ipynb` | Analyse des indicateurs retenus et liste de pays proposée |
+
+## Données
+
+Les fichiers CSV EdStats ne sont **pas versionnés** dans ce dépôt (trop volumineux) : le dossier `data/` contient un `.gitignore` qui ignore les `*.csv` récursivement. Après `make download`, `data/input/` contient 5 fichiers CSV bruts, jamais modifiés ; les notebooks écrivent leurs résultats dans `data/output/`.
 
 L'archive originale est disponible à l'URL suivante (déjà câblée dans le `Makefile`) :
 
